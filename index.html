@@ -62,7 +62,8 @@ h1{font:700 clamp(42px,8vw,64px)/1.05 Caveat,cursive;margin:0 0 6px;text-align:c
 /* Sehrli kirish */
 #magic{position:fixed;inset:0;display:block;padding:0;z-index:1;background:#0a0510;transition:opacity .9s}
 #magic.fade{opacity:0;pointer-events:none}
-#fx{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+#fx,#fxs{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+#fxs{pointer-events:none}
 .mui{position:absolute;left:16px;right:16px;margin:0;text-align:center;pointer-events:none;transition:opacity .8s}
 .mui button{pointer-events:auto}
 .mui.hide{opacity:0}.mui.hide button{pointer-events:none}
@@ -237,7 +238,7 @@ button.b:focus-visible,.nav button:focus-visible{outline:3px solid var(--rose);o
     </div>
     <div class="extra">
       <section class="sec clip">
-        <video id="vid" src="video.mp4" poster="poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
+        <video id="vid" src="video.mp4" poster="poster.jpg" muted loop playsinline preload="none"></video>
         <p>Qolıńdı hesh qashan qoyıp jibermeymen</p>
       </section>
       <section class="sec days"><span>Biz birgemiz</span><strong id="dn">0</strong><span id="dl">kúnnen berli</span></section>
@@ -356,7 +357,7 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
     sky.appendChild(s);
     setTimeout(() => s.remove(), 17000);
   }
-  if (!calm) { for (let i = 0; i < 5; i++) setTimeout(float, i * 900); setInterval(() => { if (!document.hidden && sky.childElementCount < 10) float(); }, 1600); }
+  if (!calm) { for (let i = 0; i < 5; i++) setTimeout(float, i * 900); setInterval(() => { if (!document.hidden && sky.childElementCount < 10 && (document.body.classList.contains('reading') || !$('gate').classList.contains('off'))) float(); }, 1600); }
   function burst(x, y, n = 18) {
     if (calm) return;
     for (let i = 0; i < n; i++) {
@@ -467,6 +468,15 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
   let fileOk = false, ctx, box, nextT = 0, step = 0, boxOn = false;
   aud.addEventListener('canplay', () => { fileOk = true; }, { once: true });
   aud.addEventListener('error', () => { fileOk = false; });
+  // qo'shiqni oldindan to'liq yuklab olamiz: internet sekinlashsa ham uzilmaydi
+  if (window.fetch && window.URL && URL.createObjectURL) {
+    fetch(aud.getAttribute('src')).then(r => r.ok ? r.blob() : Promise.reject()).then(b => {
+      if (!b.size) return;
+      const u = URL.createObjectURL(b);
+      if (aud.paused && !aud.currentTime) { aud.src = u; aud.load(); }
+      else { const swap = () => { aud.removeEventListener('pause', swap); const t = aud.currentTime; aud.src = u; aud.addEventListener('loadedmetadata', () => { aud.currentTime = t; }, { once: true }); }; aud.addEventListener('pause', swap); }
+    }).catch(() => {});
+  }
   const N = f => 440 * 2 ** ((f - 69) / 12);
   const CH = [[60, 64, 67, 72], [55, 59, 62, 67], [57, 60, 64, 69], [53, 57, 60, 65]];   // C G Am F
   const MEL = [76, 74, 72, 74, 74, 71, 67, 71, 72, 69, 64, 72, 69, 72, 77, 76];
@@ -539,6 +549,7 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
   /* ---------- Sehrli kirish: zarrachalar ---------- */
   {
     const magic = $('magic'), fx = $('fx'), g = fx.getContext('2d');
+    const fxs = document.createElement('canvas'); fxs.id = 'fxs'; fx.before(fxs);
     const PAL = ['#ffe9cf', '#ff4f9a', '#ff8cc6', '#ffd1e8', '#3fd18b', '#ffffff'];
     const RGB = PAL.map(c => [1, 3, 5].map(k => parseInt(c.substr(k, 2), 16)));
     // Bitta rang: hamma zarrachalar bir xil pushti, markazi tiniq
@@ -556,23 +567,26 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
     })();
     const spr = PAL.map((_, k) => k === 4 ? GREEN : ONE);
     const off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true });
-    let W = 0, HH = 0, N = 0, X, Y, VX, VY, TX, TY, C, TC, SZ, PH, RR, RA, PX, PY, PZ, D3, IS3, stars = [];
-    let mode = 'env', raf = 0, started = false, timers = [], fall = [], NA = 0, LOWP = (navigator.hardwareConcurrency || 4) <= 4, lastT = 0, slow = 0, frames = 0;
+    let W = 0, HH = 0, N = 0, X, Y, VX, VY, TX, TY, C, TC, SZ, PH, RR, RA, PX, PY, PZ, D3, IS3, RB = null;
+    const FM = 96, FX = new Float32Array(FM), FY = new Float32Array(FM), FVX = new Float32Array(FM), FVY = new Float32Array(FM), FL = new Float32Array(FM), FS = new Float32Array(FM), FP = new Float32Array(FM);
+    let mode = 'env', raf = 0, started = false, timers = [], NA = 0, BOOST = 1, LOWP = (navigator.hardwareConcurrency || 4) <= 4, lastT = 0, slow = 0, frames = 0;
     const fontReady = document.fonts && document.fonts.load ? document.fonts.load('100px "Great Vibes"', NAME).catch(() => {}) : Promise.resolve();
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, LOWP ? 1 : 1.5);
       W = innerWidth; HH = innerHeight;
+      // telefonda piksel zichligi 1: zarrachalar baribir yumshoq nur, chizish esa 2-4 barobar yengil
+      const dpr = LOWP || W < 700 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       fx.width = Math.round(W * dpr); fx.height = Math.round(HH * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       off.width = W; off.height = HH;
-      stars = document.createElement('canvas'); stars.width = W; stars.height = HH;
-      { const q = stars.getContext('2d'); q.fillStyle = '#fff'; for (let n = Math.round(W * HH / 5000); n > 0; n--) { q.globalAlpha = .1 + Math.random() * .3; const z = Math.random() * 1.3 + .3; q.fillRect(Math.random() * W, Math.random() * HH, z, z); } }
-      g.fillStyle = '#0a0510'; g.fillRect(0, 0, W, HH);
-      fall = [];
+      fxs.width = W; fxs.height = HH;
+      { const q = fxs.getContext('2d'); q.fillStyle = '#fff'; for (let n = Math.round(W * HH / 5000); n > 0; n--) { q.globalAlpha = .1 + Math.random() * .3; const z = Math.random() * 1.3 + .3; q.fillRect(Math.random() * W, Math.random() * HH, z, z); } }
+      FL.fill(0);
     }
     function alloc() {
-      N = Math.round(Math.min(2200, Math.max(800, W * HH / 230))); NA = N;
+      N = W < 700 ? Math.round(Math.min(1300, Math.max(800, W * HH / 300))) : Math.round(Math.min(2200, Math.max(800, W * HH / 230)));
+      if (LOWP) N = Math.min(N, 1000);
+      NA = N; BOOST = 1;
       X = new Float32Array(N); Y = new Float32Array(N); VX = new Float32Array(N); VY = new Float32Array(N);
       TX = new Float32Array(N); TY = new Float32Array(N); C = new Uint8Array(N); TC = new Uint8Array(N);
       SZ = new Float32Array(N); PH = new Float32Array(N); RR = new Float32Array(N); RA = new Float32Array(N);
@@ -671,7 +685,7 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
       if (mode === 'env') assign(sample(drawEnv));
       else if (mode === 'name') { const ns = nameSize(W * .86, HH * .2); assign(sample(o => drawName(o, ns, HH * .45, 2))); }
       else if (mode === 'rose') {
-        const rb = roseBox();
+        const rb = RB = roseBox();
         const npts = sample(o => { o.globalAlpha = .5; drawName(o, rb.ns, rb.nameY, 2); });
         const m = Math.min(Math.round(N * .16), npts.length / 3);
         assign(npts, 0, m);
@@ -680,31 +694,33 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
       }
       if (mode !== 'rose' && IS3) { IS3.fill(0); D3.fill(1); }
       if (mode === 'env') { const { eh, y0 } = envBox(); $('mintro').style.top = (y0 + eh + 34) + 'px'; }
-      if (mode === 'rose') { const rb = roseBox(); $('mfor').style.top = (rb.forY - 6) + 'px'; $('mname').style.fontSize = rb.ns + 'px'; }
+      if (mode === 'rose') { const rb = RB; $('mfor').style.top = (rb.forY - 6) + 'px'; $('mname').style.fontSize = rb.ns + 'px'; }
     }
     function frame(now) {
       raf = requestAnimationFrame(frame);
       const t = now / 1000;
-      g.globalCompositeOperation = 'source-over';
-      g.fillStyle = mode === 'ring' ? 'rgba(10,5,16,.4)' : '#0a0510'; g.fillRect(0, 0, W, HH);
-      g.drawImage(stars, 0, 0, W, HH);
+      if (mode === 'ring') { g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(0, 0, W, HH); g.globalCompositeOperation = 'source-over'; }
+      else g.clearRect(0, 0, W, HH);
       // telefon sekin bo'lsa, zarrachalarni o'zi kamaytiradi
-      if (lastT) { const dt = now - lastT; frames++; if (dt > 24) slow++; if (frames >= 40) { if (slow > 14 && NA > 500) { NA = Math.floor(NA * .7); fall.length = 0; } frames = slow = 0; } }
+      if (lastT) { const dt = now - lastT; frames++; if (dt > 22) slow++; if (frames >= 30) { if (slow > 8 && NA > 650) { NA = Math.max(650, Math.floor(NA * .8)); BOOST = Math.min(1.5, Math.sqrt(N / NA)); } frames = slow = 0; } }
       lastT = now;
-      // guldan to'kilayotgan yaltiroqlar
-      if (mode === 'rose' && !calm && fall.length < (NA < N ? 40 : 90)) {
-        for (let n = 0; n < 2; n++) {
+      // guldan to'kilayotgan yaltiroqlar (oldindan ajratilgan joy, chiqindisiz)
+      const fmax = NA < N ? 40 : FM;
+      if (mode === 'rose' && !calm) {
+        for (let n = 0, f = 0; n < 2 && f < fmax; f++) {
+          if (FL[f] > 0) continue;
+          n++;
           const i = Math.floor(Math.random() * NA);
           if (!IS3[i] || TC[i] === 4) continue;
-          fall.push([X[i], Y[i], (Math.random() - .5) * .5, .2 + Math.random() * .5, 1, 3.5 + Math.random() * 4, Math.random() * 6.3]);
+          FX[f] = X[i]; FY[f] = Y[i]; FVX[f] = (Math.random() - .5) * .5; FVY[f] = .2 + Math.random() * .5; FL[f] = 1; FS[f] = 3.5 + Math.random() * 4; FP[f] = Math.random() * 6.3;
         }
       }
-      for (let n = fall.length - 1; n >= 0; n--) {
-        const f = fall[n];
-        f[3] += .015; f[0] += f[2] + Math.sin(t * 2 + f[6]) * .35; f[1] += f[3]; f[4] -= .0038;
-        if (f[4] <= 0 || f[1] > HH + 10) { fall.splice(n, 1); continue; }
-        g.globalAlpha = f[4] * (.6 + .4 * Math.sin(t * 6 + f[6]));
-        g.drawImage(ONE, f[0] - f[5] / 2, f[1] - f[5] / 2, f[5], f[5]);
+      for (let f = 0; f < FM; f++) {
+        if (FL[f] <= 0) continue;
+        FVY[f] += .015; FX[f] += FVX[f] + Math.sin(t * 2 + FP[f]) * .35; FY[f] += FVY[f]; FL[f] -= .0038;
+        if (FL[f] <= 0 || FY[f] > HH + 10) { FL[f] = 0; continue; }
+        g.globalAlpha = FL[f] * (.6 + .4 * Math.sin(t * 6 + FP[f]));
+        g.drawImage(ONE, FX[f] - FS[f] / 2, FY[f] - FS[f] / 2, FS[f], FS[f]);
       }
       g.globalAlpha = 1;
       if (mode === 'ring') {
@@ -712,7 +728,7 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
         for (let i = 0; i < NA; i++) { const a = RA[i] + t * (1.2 + (1 - RR[i]) * 1.4); TX[i] = cx + Math.cos(a) * R * RR[i]; TY[i] = cy + Math.sin(a) * R * RR[i] * .34; }
       }
       if (mode === 'rose') {
-        const rb = roseBox(), a = calm ? .6 : t * .45, ca = Math.cos(a), sa = Math.sin(a), cx = W / 2, ct = Math.cos(.5), st = Math.sin(.5);
+        const rb = RB || (RB = roseBox()), a = calm ? .6 : t * .45, ca = Math.cos(a), sa = Math.sin(a), cx = W / 2, ct = Math.cos(.5), st = Math.sin(.5);
         for (let i = 0; i < NA; i++) {
           if (!IS3[i]) continue;
           const x = PX[i] * ca - PZ[i] * sa, z1 = PX[i] * sa + PZ[i] * ca;
@@ -725,7 +741,7 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
         VX[i] = (VX[i] + (TX[i] - X[i]) * k) * .86; VY[i] = (VY[i] + (TY[i] + fy - Y[i]) * k) * .86;
         X[i] += VX[i] + (Math.random() - .5) * .3; Y[i] += VY[i] + (Math.random() - .5) * .3;
         if (C[i] !== TC[i] && Math.abs(TX[i] - X[i]) + Math.abs(TY[i] - Y[i]) < 60) C[i] = TC[i];
-        const d = D3[i], s = SZ[i] * d * (IS3[i] ? (TC[i] === 3 ? 1.05 : TC[i] === 0 ? .75 : .85) : 1) * (.85 + .15 * Math.sin(t * 3 + PH[i]));
+        const d = D3[i], s = SZ[i] * BOOST * d * (IS3[i] ? (TC[i] === 3 ? 1.05 : TC[i] === 0 ? .75 : .85) : 1) * (.85 + .15 * Math.sin(t * 3 + PH[i]));
         g.drawImage(spr[C[i]], X[i] - s / 2, Y[i] - s / 2, s, s);
       }
     }
