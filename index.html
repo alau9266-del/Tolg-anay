@@ -13,7 +13,8 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 90% at 50% 30%,var(--bg2),var(--bg) 70%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 90% at 50% 30%,var(--bg2),var(--bg) 70%);transform:translateZ(0)}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 main{min-height:100%;display:grid;place-items:center;padding:24px max(16px,4vw) 40px;position:relative;z-index:1}
 h1{font:700 clamp(42px,8vw,64px)/1.05 Caveat,cursive;margin:0 0 6px;text-align:center}
 .sub{margin:0 0 clamp(28px,6vh,56px);text-align:center;color:#f4b9c6}
@@ -59,9 +60,11 @@ h1{font:700 clamp(42px,8vw,64px)/1.05 Caveat,cursive;margin:0 0 6px;text-align:c
 .gone{opacity:0;pointer-events:none;transition:opacity .6s}
 
 /* Ochilgan xat */
-.read{position:fixed;inset:0;z-index:10;display:grid;place-items:start center;padding:24px 16px 90px;opacity:0;pointer-events:none;transition:opacity .5s;overflow-y:auto}
+.read{position:fixed;inset:0;z-index:10;display:grid;place-items:start center;padding:24px 16px 90px;opacity:0;pointer-events:none;transition:opacity .5s}
 .read.show{opacity:1;pointer-events:auto}
-.paper{width:min(100%,640px);background:none;color:var(--ink);padding:clamp(8px,3vw,32px) 0;text-shadow:0 1px 3px rgba(42,10,22,.8);transform:translateY(30px);transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.reading main{display:none}
+.reading .read{position:relative;inset:auto;min-height:100%}
+.paper{width:min(100%,640px);background:none;color:var(--ink);padding:clamp(8px,3vw,32px) 0;transform:translateY(30px);transition:transform .6s cubic-bezier(.3,.8,.3,1)}
 .show .paper{transform:none}
 .paper h2{font:700 clamp(40px,7vw,52px)/1.05 Caveat,cursive;margin:0 0 12px;color:var(--rose)}
 #txt{font:500 clamp(22px,4.4vw,26px)/38px Caveat,cursive;white-space:pre-wrap;min-height:200px}
@@ -172,8 +175,8 @@ button.b:focus-visible,.nav button:focus-visible{outline:3px solid var(--rose);o
 #mus:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 
 /* Yuraklar */
-#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.h{position:absolute;bottom:-40px;color:var(--rose);opacity:.5;animation:up linear forwards}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}
+.h{position:absolute;bottom:-40px;color:var(--rose);opacity:.35;animation:up linear forwards;will-change:transform}
 .burst{position:fixed;z-index:70;pointer-events:none;color:var(--seal);animation:pop 1.2s ease-out forwards}
 .burst:nth-child(3n){color:var(--rose)}
 @keyframes up{to{transform:translate(var(--dx),-115vh) rotate(var(--r))}}
@@ -348,7 +351,7 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
     sky.appendChild(s);
     setTimeout(() => s.remove(), 17000);
   }
-  if (!calm) { for (let i = 0; i < 6; i++) setTimeout(float, i * 700); setInterval(float, 1100); }
+  if (!calm) { for (let i = 0; i < 5; i++) setTimeout(float, i * 900); setInterval(() => { if (!document.hidden && sky.childElementCount < 10) float(); }, 1600); }
   function burst(x, y, n = 18) {
     if (calm) return;
     for (let i = 0; i < n; i++) {
@@ -530,8 +533,15 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
     $('hint').style.visibility = 'hidden';
     const r = env.getBoundingClientRect();
     setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * .3, 16), 900);
-    setTimeout(() => { $('stage').classList.add('gone'); read.classList.add('show'); read.setAttribute('aria-hidden', 'false'); type(); }, 2000);
+    setTimeout(() => { $('stage').classList.add('gone'); read.classList.add('show'); read.setAttribute('aria-hidden', 'false'); type(); setTimeout(() => { document.body.classList.add('reading'); scrollTo(0, 0); }, 500); }, 2000);
   });
+
+  /* ---------- Video faqat ko'rinib turganda o'ynaydi ---------- */
+  const vid = $('vid');
+  if (vid && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver(es => { for (const en of es) { if (en.isIntersecting && !calm && paper.classList.contains('done-all')) vid.play().catch(() => {}); else if (!en.isIntersecting) vid.pause(); } });
+    vio.observe(vid);
+  }
 
   /* ---------- Javob ---------- */
   const rtxt = $('rtxt'), rmsg = $('rmsg'), rtg = $('rtg'), rwa = $('rwa');
@@ -569,7 +579,7 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
 
   $('again').addEventListener('click', () => {
     resetRun(no); no.style.display = ''; $('yes').style.display = ''; $('love').style.display = '';
-    read.scrollTop = 0;
+    scrollTo(0, 0);
     type();
   });
 }
