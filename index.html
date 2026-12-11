@@ -268,7 +268,7 @@ button.b:focus-visible,.nav button:focus-visible{outline:3px solid var(--rose);o
         <label for="rtxt" class="vh">Baxadirǵa juwap</label>
         <textarea id="rtxt" rows="6" placeholder="Baxadir, ..."></textarea>
         <div class="rbtns">
-          <a class="rb" id="rtg" href="https://t.me/share/url?url=%20" target="_blank" rel="noopener">Telegram arqalı jiberiw</a>
+          <a class="rb" id="rtg" href="https://t.me/+77473154645" target="_blank" rel="noopener">Baxadirǵa Telegramda jiberiw</a>
           <a class="rb" id="rwa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp arqalı jiberiw</a>
           <button class="rb alt" id="rcp" type="button">Kóshirip alıw</button>
         </div>
@@ -546,16 +546,22 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
   /* ---------- Javob ---------- */
   const rtxt = $('rtxt'), rmsg = $('rmsg'), rtg = $('rtg'), rwa = $('rwa');
   const KEY = 'tolganay-juwap';
+  const TG = '+77473154645';   // Baxadirdıń Telegram nomeri
   try { rtxt.value = localStorage.getItem(KEY) || ''; } catch (e) { }
   function links() {
     const t = rtxt.value.trim(), q = encodeURIComponent(t);
-    rtg.href = 'https://t.me/share/url?url=' + encodeURIComponent(' ') + '&text=' + q;
+    rtg.href = 'https://t.me/' + TG + (t ? '?text=' + q : '');
     rwa.href = 'https://wa.me/?text=' + q;
     rtg.classList.toggle('off', !t); rwa.classList.toggle('off', !t);
   }
   links();
   rtxt.addEventListener('input', () => { links(); rmsg.textContent = ''; try { localStorage.setItem(KEY, rtxt.value); } catch (e) { } });
-  for (const a of [rtg, rwa]) a.addEventListener('click', e => {
+  rtg.addEventListener('click', e => {
+    if (!rtxt.value.trim()) { e.preventDefault(); rmsg.textContent = 'Aldın bir nárse jaz'; rtxt.focus(); return; }
+    try { navigator.clipboard.writeText(rtxt.value).catch(() => {}); } catch (err) { }
+    rmsg.textContent = 'Juwabıń kóshirildi. Telegram ashılsa, qoyıp jiber';
+  });
+  rwa.addEventListener('click', e => {
     if (!rtxt.value.trim()) { e.preventDefault(); rmsg.textContent = 'Aldın bir nárse jaz'; rtxt.focus(); return; }
     rmsg.textContent = 'Baxadirdı tańlap, jiber';
   });
