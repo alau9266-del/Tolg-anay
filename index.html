@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tolǵanayǵa xat</title>
+<meta name="claude:search" content="Bitta odam uchun yaratilgan romantik sevgi xati sahifasi (qoraqalpoq tilida): avval kichik maxfiy savol, keyin muhrlangan konvert; unga bosilsa qopqog'i ochilib xat chiqadi va matn qo'lda yozilgandek paydo bo'ladi. Xatdan keyin birga o'tgan kunlar, keyingi kutilgan kungacha qolgan vaqt, ag'dariladigan 'sevishimning 10 sababi' kartochkalari, qisqa romantik video, polaroid rasmlar galereyasi, 'Bizning qo'shig'imiz' plastinkasi, musiqa qutisi kuyi 'Meni sevasanmi?' o'yini va javob yozib Telegram yoki WhatsApp orqali yuborish joyi bor. To'q qizil tungi fon, uchib yuruvchi yuraklar. Love letter, valentine page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0a16;--bg2:#4a1026;--ink:#fde8ee;--rose:#ff8fa3;--seal:#c8102e;--deep:#4a1424;--paper:#fff6f2;--pink:#f9dde3;--env:#f3cfc6;--env2:#e7b3a8;--env3:#d9998d}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 30%,var(--bg2),var(--bg) 70%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{min-height:100%;display:grid;place-items:center;padding:24px max(16px,4vw) 40px;position:relative;z-index:1}
+h1{font:700 clamp(42px,8vw,64px)/1.05 Caveat,cursive;margin:0 0 6px;text-align:center}
+.sub{margin:0 0 clamp(28px,6vh,56px);text-align:center;color:#f4b9c6}
+.stage{display:grid;justify-items:center;width:100%}
+.heart{fill:currentColor}
+
+/* Kirish savoli */
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px 16px;background:var(--bg);transition:opacity .6s}
+.gate.off{opacity:0;pointer-events:none}
+.gcard{width:min(100%,440px);text-align:center}
+.lock{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--seal);color:#ffd1da;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.lock svg{width:40px}
+.gcard h2{font:700 clamp(36px,7vw,48px)/1.05 Caveat,cursive;margin:0 0 10px}
+.gcard p{margin:0 0 22px;color:#f4b9c6}
+.gcard input{width:100%;font:600 17px Manrope,sans-serif;padding:14px 18px;border-radius:14px;border:2px solid #7a2a44;background:#3a0e1f;color:var(--ink);margin-bottom:14px}
+.gcard input:focus{outline:none;border-color:var(--rose)}
+.gmsg{min-height:26px;margin-top:12px;font:700 22px/1.2 Caveat,cursive;color:var(--rose)}
+.shake{animation:shake .4s}
+
+/* Konvert */
+.env{position:relative;width:min(86vw,440px);aspect-ratio:3/2;cursor:pointer;border:0;padding:0;background:none;transition:transform .4s}
+.env:hover{transform:translateY(-4px)}
+.env:focus-visible{outline:3px solid var(--rose);outline-offset:10px;border-radius:8px}
+.back{position:absolute;inset:0;background:var(--env3);border-radius:8px;box-shadow:0 24px 40px rgba(0,0,0,.45)}
+.letter{position:absolute;left:6%;right:6%;top:6%;height:88%;background:var(--paper);border-radius:6px;padding:8% 9%;transition:transform 1s cubic-bezier(.3,.8,.3,1) .55s;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.letter i{display:block;height:6px;border-radius:3px;background:#f1d6dc;margin:0 0 10%}
+.letter i:nth-child(1){width:45%;background:#e9a3b3}.letter i:nth-child(3){width:80%}.letter i:nth-child(4){width:60%}
+.front{position:absolute;inset:0;z-index:3;border-radius:8px;overflow:hidden}
+.front b{position:absolute;inset:0}
+.front .l,.front .r{background:var(--env2)}
+.front .l{clip-path:polygon(0 0,52% 56%,0 100%)}
+.front .r{clip-path:polygon(100% 0,48% 56%,100% 100%)}
+.front .bt{background:var(--env);clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;transition:transform .6s ease-in,z-index 0s .3s}
+.flap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f7d9d1,var(--env2));clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+.seal{position:absolute;left:50%;top:56%;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff4d6a,var(--seal) 55%,#8a0a20);display:grid;place-items:center;color:#ffd1da;box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.25);transition:opacity .3s,transform .3s}
+.seal svg{width:30px}
+.hint{margin-top:28px;font:700 26px/1.2 Caveat,cursive;color:var(--rose);animation:pulse 1.6s ease-in-out infinite}
+.open .seal{opacity:0;transform:scale(.4)}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .letter{transform:translateY(-62%)}
+.open:hover{transform:none}
+.gone{opacity:0;pointer-events:none;transition:opacity .6s}
+
+/* Ochilgan xat */
+.read{position:fixed;inset:0;z-index:10;display:grid;place-items:start center;padding:24px 16px 90px;opacity:0;pointer-events:none;transition:opacity .5s;overflow-y:auto}
+.read.show{opacity:1;pointer-events:auto}
+.paper{width:min(100%,640px);background:none;color:var(--ink);padding:clamp(8px,3vw,32px) 0;text-shadow:0 1px 3px rgba(42,10,22,.8);transform:translateY(30px);transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.show .paper{transform:none}
+.paper h2{font:700 clamp(40px,7vw,52px)/1.05 Caveat,cursive;margin:0 0 12px;color:var(--rose)}
+#txt{font:500 clamp(22px,4.4vw,26px)/38px Caveat,cursive;white-space:pre-wrap;min-height:200px}
+#txt::after{content:"|";animation:blink .8s steps(1) infinite;color:var(--rose)}
+#txt.done::after{content:""}
+.skip{font-size:14px;color:#f4b9c6;margin:8px 0 0}
+.done-all .skip{display:none}
+.sign{font:700 32px/1.2 Caveat,cursive;color:var(--rose);text-align:right;margin:16px 0 0;opacity:0;transition:opacity .8s}
+.extra{display:none}
+.done-all .sign{opacity:1}
+.done-all .extra{display:block;animation:fade .8s}
+.sec{margin-top:34px;padding-top:26px;border-top:2px dashed rgba(255,143,163,.35)}
+.sec h3{font:700 clamp(30px,5vw,36px)/1.1 Caveat,cursive;text-align:center;margin:0 0 16px;color:var(--ink)}
+
+/* Video */
+.clip{text-align:center}
+.clip video{display:block;width:min(100%,340px);aspect-ratio:9/16;object-fit:cover;margin:0 auto;border-radius:20px;background:#1a0610;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.clip p{margin:16px 0 0;font:700 clamp(28px,6vw,36px)/1.15 Caveat,cursive;color:var(--rose)}
+
+/* Javob */
+.reply{text-align:center}
+.rsub{margin:-6px 0 16px;color:#f4b9c6}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#rtxt{display:block;width:100%;font:500 22px/1.45 Caveat,cursive;padding:14px 16px;border-radius:16px;border:2px solid rgba(255,143,163,.45);background:rgba(255,255,255,.07);color:var(--ink);resize:vertical;text-shadow:none}
+#rtxt::placeholder{color:#c98a9a}
+#rtxt:focus{outline:none;border-color:var(--rose)}
+.rbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.rb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--seal);color:#fff;font:800 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;text-shadow:none}
+.rb.alt{background:#f1d6dc;color:var(--deep)}
+.rb:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.rb.off{opacity:.55}
+.rmsg{min-height:24px;margin:10px 0 0;font:700 22px/1.2 Caveat,cursive;color:var(--rose)}
+
+/* Raqamlar */
+.days{text-align:center}
+.days strong{display:block;font:800 clamp(52px,12vw,76px)/1 Manrope,sans-serif;color:var(--rose);letter-spacing:-.02em}
+.days span{font-size:17px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cd div{text-shadow:none;background:var(--seal);color:#fff;border-radius:14px;padding:14px 4px 10px;text-align:center}
+.cd b{display:block;font:800 clamp(26px,6vw,38px)/1 Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;color:#ffd1da}
+.cdl{text-align:center;margin:0 0 14px;font-weight:600}
+
+/* Sabablar */
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,40%),1fr));gap:12px}
+.card{perspective:800px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;display:grid}
+.card:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:14px}
+.inner{display:grid;transition:transform .6s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:132px;border-radius:14px;display:grid;place-items:center;padding:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fr{background:var(--seal);color:#fff}
+.fr b{font:700 48px/1 Caveat,cursive;display:block}
+.fr span{font-size:13px;color:#ffd1da}
+.bk{background:var(--pink);color:var(--deep);text-shadow:none;transform:rotateY(180deg);font:700 21px/1.2 Caveat,cursive;text-align:center}
+.wcount{text-align:center;margin:12px 0 0;font-size:14px;color:#f4b9c6}
+
+/* Rasmlar */
+.gal{display:none}
+.gal.on{display:block}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.pol{flex:0 0 min(80%,300px);scroll-snap-align:center;background:#fff;padding:10px 10px 6px;border-radius:6px;box-shadow:0 6px 16px rgba(74,20,36,.2);margin:0}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:#f6e3e7}
+.pol figcaption{color:var(--deep);text-shadow:none;font:700 22px/1.3 Caveat,cursive;text-align:center;padding:6px 0 2px}
+.nav{display:flex;justify-content:center;gap:12px}
+.one .track{justify-content:center}.one .nav{display:none}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:#f1d6dc;color:var(--deep);font:800 20px Manrope,sans-serif;cursor:pointer}
+
+/* Savol */
+.ask{text-align:center}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;min-height:56px}
+button.b{text-shadow:none;font:800 17px Manrope,sans-serif;min-height:50px;min-width:120px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s}
+button.b:focus-visible,.nav button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.gate button.b:focus-visible{outline-color:var(--rose)}
+.yes{background:var(--seal);color:#fff}
+.yes:hover{transform:scale(1.06)}
+.no{background:#f1d6dc;color:var(--deep)}
+.no.run{position:fixed;z-index:60;transition:left .25s,top .25s}
+.love{font:700 40px/1.15 Caveat,cursive;color:var(--rose);margin:8px 0 0;display:none}
+.again{display:block;margin:28px auto 0;background:none;border:0;color:var(--rose);font:600 15px Manrope,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+
+/* Qo'shiq */
+.song{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,143,163,.3);color:var(--ink);border-radius:18px;padding:20px}
+.vinyl{width:clamp(96px,26vw,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--seal) 0 22%,#1a0610 23% 25%,transparent 26%),repeating-radial-gradient(circle,#160509 0 2px,#2b0c16 3px 4px);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.vinyl svg{width:22%;color:#ffd1da}
+.spin .vinyl{animation:spin 4s linear infinite}
+.song small{display:block;color:#f4b9c6;font-size:14px}
+.song strong{display:block;font:700 clamp(34px,7vw,44px)/1.05 Caveat,cursive;margin:2px 0 0}
+.song .art{margin:0 0 12px;font-weight:600}
+.vinyl{cursor:pointer}
+.song a{text-shadow:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;white-space:nowrap;border-radius:999px;background:var(--rose);color:#2a0a16;font-weight:800;text-decoration:none}
+.song a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.only{text-align:center;margin:30px 0 0;font:700 24px/1.3 Caveat,cursive;color:#f4b9c6}
+.addr{position:absolute;left:0;right:0;bottom:6%;z-index:4;text-align:center;pointer-events:none;color:var(--deep)}
+.addr small{font:600 13px Manrope,sans-serif;color:#8a3a50;margin-right:6px}
+.addr b{font:700 clamp(26px,6vw,34px)/1 Caveat,cursive;color:var(--seal)}
+.open .addr{opacity:0;transition:opacity .3s}
+.seal b{font:700 34px/1 Caveat,cursive;color:#ffd1da;margin-top:-2px}
+.greet{font:700 24px/1.2 Caveat,cursive;color:var(--rose);margin:0 0 6px}
+
+/* Musiqa */
+#mus{position:fixed;right:16px;bottom:16px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--seal);color:#fff;cursor:pointer;display:none;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#mus.on{display:grid}
+#mus svg{width:24px;fill:#fff}
+#mus.play svg{animation:spin 3s linear infinite}
+#mus::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:3px;background:#fff;transform:rotate(-45deg);border-radius:2px}
+#mus.play::after{display:none}
+#mus:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* Yuraklar */
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.h{position:absolute;bottom:-40px;color:var(--rose);opacity:.5;animation:up linear forwards}
+.burst{position:fixed;z-index:70;pointer-events:none;color:var(--seal);animation:pop 1.2s ease-out forwards}
+.burst:nth-child(3n){color:var(--rose)}
+@keyframes up{to{transform:translate(var(--dx),-115vh) rotate(var(--r))}}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes blink{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="hr" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6h2c.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol></svg>
+<div id="sky"></div>
+
+<div class="gate" id="gate">
+  <div class="gcard" id="gcard">
+    <div class="lock"><svg class="heart" viewBox="0 0 24 24"><use href="#hr"/></svg></div>
+    <p class="greet" id="greet"></p>
+    <h2 id="gq">Bul sayt dúnyada tek bir adam ushın</h2>
+    <p id="gp">Tolǵanaysız ba?</p>
+    <form id="gform" hidden><input id="gin" autocomplete="off" placeholder="Juwabıńdı jaz..."><button class="b yes" type="submit">Ashıw</button></form>
+    <div class="btns" id="gbtns"><button class="b yes" id="gyes">Awa, men Tolǵanayman</button><button class="b no" id="gno">Yaq</button></div>
+    <div class="gmsg" id="gmsg"></div>
+  </div>
+</div>
+
+<main>
+  <div class="stage" id="stage">
+    <h1>Tolǵanay, saǵan xat bar</h1>
+    <p class="sub">Bul sayt tek seniń ushın jaratıldı</p>
+    <button class="env" id="env" aria-label="Konvertti ashıw">
+      <span class="back"></span>
+      <span class="letter"><i></i><i></i><i></i><i></i></span>
+      <span class="front"><b class="l"></b><b class="r"></b><b class="bt"></b></span>
+      <span class="addr"><small>Kimge:</small><b id="addr">Tolǵanayǵa</b></span>
+      <span class="flap"></span>
+      <span class="seal"><b id="ini">T</b></span>
+    </button>
+    <div class="hint" id="hint">Konvertti bas</div>
+  </div>
+</main>
+
+<div class="read" id="read" aria-hidden="true">
+  <article class="paper" id="paper">
+    <div>
+      <h2 id="to">Jánim,</h2>
+      <div id="txt"></div>
+      <p class="skip">Xatqa bassań, hámmesi birden shıǵadı</p>
+      <p class="sign" id="sign"></p>
+    </div>
+    <div class="extra">
+      <section class="sec clip">
+        <video id="vid" src="video.mp4" poster="poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
+        <p>Qolıńdı hesh qashan qoyıp jibermeymen</p>
+      </section>
+      <section class="sec days"><span>Biz birgemiz</span><strong id="dn">0</strong><span id="dl">kúnnen berli</span></section>
+      <section class="sec">
+        <h3>Biziń qosıǵımız</h3>
+        <div class="song" id="song">
+          <div class="vinyl"><svg class="heart" viewBox="0 0 24 24"><use href="#hr"/></svg></div>
+          <div><small>Hár tıńlaǵanımda seni eslep qalaman</small><strong>Love Story</strong><small class="art">rudo made it</small><a id="songLink" href="https://youtu.be/K3haT0ezVEg" target="_blank" rel="noopener">YouTube'da tıńlaw</a></div>
+        </div>
+      </section>
+      <section class="sec" id="cdsec">
+        <h3>Sanaq basladı</h3>
+        <p class="cdl" id="cdl"></p>
+        <div class="cd"><div><b id="cdd">0</b><small>kún</small></div><div><b id="cdh">0</b><small>saat</small></div><div><b id="cdm">0</b><small>minut</small></div><div><b id="cds">0</b><small>sekund</small></div></div>
+      </section>
+      <section class="sec">
+        <h3>Seni súyiwimniń 10 sebebi</h3>
+        <div class="why" id="why"></div>
+        <p class="wcount" id="wcount">Hár bir kartanı basıp kór</p>
+      </section>
+      <section class="sec gal" id="gal" aria-label="Súwretlerimiz">
+        <div class="track" id="track"></div>
+        <div class="nav"><button id="prev" aria-label="Aldıńǵı súwret">‹</button><button id="next" aria-label="Keyingi súwret">›</button></div>
+      </section>
+      <section class="sec ask">
+        <h3>Hám eń áhmiyetli soraw...</h3>
+        <h3>Meni súyeseń be?</h3>
+        <div class="btns" id="btns"><button class="b yes" id="yes">Awa</button><button class="b no" id="no">Yaq</button></div>
+        <p class="love" id="love">Tolǵanay, men de seni júdá-júdá súyemen!</p>
+      </section>
+      <section class="sec reply">
+        <h3>Endi seniń gezegiń</h3>
+        <p class="rsub">Qalǵanın sen óziń maǵan jaz</p>
+        <label for="rtxt" class="vh">Baxadirǵa juwap</label>
+        <textarea id="rtxt" rows="6" placeholder="Baxadir, ..."></textarea>
+        <div class="rbtns">
+          <a class="rb" id="rtg" href="https://t.me/share/url?url=%20" target="_blank" rel="noopener">Telegram arqalı jiberiw</a>
+          <a class="rb" id="rwa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp arqalı jiberiw</a>
+          <button class="rb alt" id="rcp" type="button">Kóshirip alıw</button>
+        </div>
+        <p class="rmsg" id="rmsg" role="status"></p>
+      </section>
+      <button class="again" id="again">Xattı qayta oqıw</button>
+      <p class="only">Bul sayt dúnyada tek bir adam ushın jaratıldı — seniń ushın.</p>
+    </div>
+  </article>
+</div>
+
+<button id="mus" aria-label="Muzıkanı qosıw yamasa óshiriw"><svg viewBox="0 0 24 24"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.6 0 1.1.2 1.5.4V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.6 0 1.1.2 1.5.4V7.3L10 8.8v9.7z"/></svg></button>
+<audio id="aud" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+{
+  /* ====== SHU YERNI O'ZGARTIRING ====== */
+  const NAME = "Tolǵanay";                 // unga qanday murojaat qilasiz
+  const START = "2017";                 // birga bo'lgan yil ("2017") yoki aniq sana ("2017-05-20")
+  const SIGN = "Seni súyiwshi Baxadir";
+  const SONG = { title: "Love Story", link: "https://youtu.be/K3haT0ezVEg" };  // music.mp3 qo'yilsa, o'sha chalinadi
+  // Keyingi kutilgan kun. Har yili takrorlanadi (sana o'tib ketsa, keyingi yilga o'tadi)
+  const NEXT = { date: "2027-01-01", label: "Birge kútip alatuǵın Jańa jılımızǵa shekem" };
+  // Maxfiy savol. Javob bo'sh bo'lsa, oddiy "Sen o'shamisan?" chiqadi
+  const SECRET = { q: "", a: [], hint: "" };   // masalan: { q:"Birinchi marta qayerda uchrashganmiz?", a:["park","navro'z bog'i"], hint:"Daraxtlar ko'p joy" }
+  const LETTER = `Sálem, qalaysań? 😊
+Bul sen ushın jaratıldı — tek saǵan kewil-kúy sıylaw ushın 💌
+
+Biz neshe jıllardan berli birgemiz ❤️ Arada uzaq waqıtlı pauzalar boldı, biz taǵı tabıstıq 🤝 Báyaǵıday sezim joq, ekewimiz de bilemen. Biraq sol waqıtlardı eske alǵım kelip tur 🥹
+
+Birinshi marshrutkada kórgenim 🚐 Paynette otırıp, meni shaqırıp kola aldırǵanıń 🥤 Ayko arqalı tanısqanımız 😊 Onıń paynetin svidaniya bólmesi qılǵanımız 😅 Qansha urısıp, jarasqanımız 🙈 Birge lagman, xanım jegenimiz 🍜
+
+Esten ketpeytuǵın waqıtlar boldı ✨ Gewirge barǵanımız — kún janıp turǵanda ☀️😄 Seni Antakyadan, toydan alıp qaytqanım 🎉 — bári keshegidey esimde.
+
+Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵan jaz ✍️😉`;
+  const REASONS = [
+    "Kúlkiń — dúnyadaǵı eń ádemi dawıs",
+    "Qasıńda ózimdi úydegidey sezemen",
+    "Meni qanday bolsam, sol qálpimde qabıl eteseń",
+    "Eń awır kúnimde de meni kúldire alasań",
+    "Kózlerińe qarasam, barlıq táshwish umıtıladı",
+    "Seniń menen ápiwayı sáwbet te qızıqlı sayaxatqa aylanadı",
+    "Meyirbanlıǵıń hám úlken júregiń ushın",
+    "Meni hár kúni jaqsıraq adam bolıwǵa ruwxlandırasań",
+    "Seniń menen keleshegimdi anıq kóremen",
+    "Sebebi sen — sen. Basqa sebep kerek emes",
+  ];
+  // Rasmlar: photos papkasida. Topilmagan rasm ko'rinmaydi
+  const PHOTOS = [
+    { src: "photos/1.jpg", cap: "Dúnyadaǵı eń ádemi qız" },
+    { src: "photos/2.jpg", cap: "" },
+    { src: "photos/3.jpg", cap: "" },
+    { src: "photos/4.jpg", cap: "" },
+    { src: "photos/5.jpg", cap: "" },
+    { src: "photos/6.jpg", cap: "" },
+    { src: "photos/7.jpg", cap: "" },
+    { src: "photos/8.jpg", cap: "" },
+  ];
+  /* ==================================== */
+
+  const $ = id => document.getElementById(id);
+  const env = $('env'), read = $('read'), txt = $('txt'), paper = $('paper');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const H = '<svg class="heart" viewBox="0 0 24 24"><use href="#hr"/></svg>';
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  $('to').textContent = NAME + ',';
+  $('sign').textContent = SIGN;
+  $('ini').textContent = [...NAME][0].toUpperCase();
+  const hr = new Date().getHours();
+  $('greet').textContent = (hr < 5 ? 'Xayırlı tún' : hr < 12 ? 'Xayırlı tań' : hr < 18 ? 'Xayırlı kún' : 'Xayırlı kesh') + ', ' + NAME;
+  document.querySelector('.song strong').textContent = SONG.title;
+  $('songLink').href = SONG.link;
+
+  /* ---------- Yuraklar ---------- */
+  const sky = $('sky');
+  function float() {
+    const s = document.createElement('div'), size = 12 + Math.random() * 22;
+    s.className = 'h'; s.innerHTML = H;
+    s.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;--dx:${(Math.random() - .5) * 160}px;--r:${(Math.random() - .5) * 90}deg;animation-duration:${8 + Math.random() * 8}s`;
+    sky.appendChild(s);
+    setTimeout(() => s.remove(), 17000);
+  }
+  if (!calm) { for (let i = 0; i < 6; i++) setTimeout(float, i * 700); setInterval(float, 1100); }
+  function burst(x, y, n = 18) {
+    if (calm) return;
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement('div');
+      const a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 160, s = 14 + Math.random() * 20;
+      b.className = 'burst'; b.innerHTML = H;
+      b.style.cssText = `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px`;
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1300);
+    }
+  }
+  const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  /* ---------- Qochadigan "Yo'q" ---------- */
+  function runaway(btn) {
+    const go = e => {
+      if (e) e.preventDefault();
+      const w = btn.offsetWidth, h = btn.offsetHeight;
+      btn.classList.add('run');
+      btn.style.left = 16 + Math.random() * (innerWidth - w - 32) + 'px';
+      btn.style.top = 16 + Math.random() * (innerHeight - h - 32) + 'px';
+    };
+    btn.addEventListener('mouseenter', () => go());
+    btn.addEventListener('touchstart', go, { passive: false });
+    btn.addEventListener('click', go);
+  }
+  const resetRun = btn => { btn.classList.remove('run'); btn.style.left = btn.style.top = ''; };
+
+  /* ---------- Kirish savoli ---------- */
+  const gate = $('gate'), gmsg = $('gmsg');
+  let tries = 0;
+  function pass() {
+    burst(...mid($('gcard')), 24);
+    resetRun($('gno')); $('gno').style.display = 'none';
+    gate.classList.add('off');
+    setTimeout(() => env.focus(), 600);
+  }
+  if (SECRET.q && SECRET.a.length) {
+    $('gq').textContent = 'Aldın kishkene sınaw';
+    $('gp').textContent = SECRET.q;
+    $('gbtns').hidden = true; $('gform').hidden = false;
+    const norm = t => t.toLowerCase().replace(/[ʻʼ`’‘]/g, "'").replace(/\s+/g, ' ').trim();
+    $('gform').addEventListener('submit', e => {
+      e.preventDefault();
+      if (SECRET.a.some(a => norm(a) === norm($('gin').value))) return pass();
+      tries++;
+      const c = $('gcard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      gmsg.textContent = tries >= 3 ? (SECRET.hint ? 'Járdem: ' + SECRET.hint : 'Meyli, bári bir ashaman...') : 'Jáne bir oylap kór';
+      if (tries >= 3 && !SECRET.hint) setTimeout(pass, 1200);
+      if (tries >= 5) setTimeout(pass, 1200);
+    });
+  } else {
+    $('gyes').addEventListener('click', pass);
+    runaway($('gno'));
+  }
+
+  /* ---------- Birga o'tgan kunlar ---------- */
+  const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+  const [y, m, d] = START.split('-').map(Number);
+  if (m) $('dn').textContent = Math.max(0, Math.round((today() - new Date(y, m - 1, d || 1)) / 864e5)).toLocaleString('ru-RU');
+  else { $('dn').textContent = y; $('dl').textContent = 'jıldan berli'; }
+
+  /* ---------- Sanoq ---------- */
+  const [ny, nm, nd] = NEXT.date.split('-').map(Number);
+  let target = new Date(ny, nm - 1, nd);
+  while (target - Date.now() < -864e5) target = new Date(target.getFullYear() + 1, nm - 1, nd);
+  $('cdl').textContent = NEXT.label;
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const ms = target - Date.now();
+    if (ms <= 0) { $('cdl').textContent = 'Búgin sol kún!'; ['cdd', 'cdh', 'cdm', 'cds'].forEach(k => $(k).textContent = '0'); return; }
+    const s = Math.floor(ms / 1000);
+    $('cdd').textContent = Math.floor(s / 86400);
+    $('cdh').textContent = pad(Math.floor(s / 3600) % 24);
+    $('cdm').textContent = pad(Math.floor(s / 60) % 60);
+    $('cds').textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- 10 sabab ---------- */
+  const why = $('why');
+  why.innerHTML = REASONS.map((r, i) => `<button class="card" aria-label="${i + 1}-sebep"><span class="inner"><span class="face fr"><span><b>${i + 1}</b><span>bas</span></span></span><span class="face bk">${esc(r)}</span></span></button>`).join('');
+  const opened = new Set();
+  why.addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    c.classList.toggle('flip');
+    const i = [...why.children].indexOf(c);
+    if (!opened.has(i)) { opened.add(i); burst(...mid(c), 8); }
+    $('wcount').textContent = opened.size === REASONS.length ? 'Hám jáne mıńlaǵan sebep bar...' : `${opened.size} / ${REASONS.length} ashıldı`;
+  });
+
+  /* ---------- Rasmlar ---------- */
+  const gal = $('gal'), track = $('track');
+  track.innerHTML = PHOTOS.map(p => `<figure class="pol"><img src="${esc(p.src)}" alt="${esc(p.cap || 'Súwretimiz')}" decoding="async">${p.cap ? `<figcaption>${esc(p.cap)}</figcaption>` : ''}</figure>`).join('');
+  for (const img of track.querySelectorAll('img')) {
+    img.addEventListener('load', () => gal.classList.add('on'));
+    img.addEventListener('error', () => { img.closest('figure').remove(); gal.classList.toggle('one', track.children.length < 2); });
+    if (img.complete && img.naturalWidth) gal.classList.add('on');
+  }
+  const slide = dir => { const f = track.querySelector('.pol'); if (f) track.scrollBy({ left: dir * (f.offsetWidth + 16), behavior: calm ? 'auto' : 'smooth' }); };
+  $('prev').addEventListener('click', () => slide(-1));
+  $('next').addEventListener('click', () => slide(1));
+  read.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') slide(-1); if (e.key === 'ArrowRight') slide(1); });
+
+  /* ---------- Musiqa: music.mp3 bo'lsa o'sha, bo'lmasa musiqa qutisi kuyi ---------- */
+  const aud = $('aud'), mus = $('mus');
+  let fileOk = false, ctx, box, nextT = 0, step = 0, boxOn = false;
+  aud.addEventListener('canplay', () => { fileOk = true; }, { once: true });
+  aud.addEventListener('error', () => { fileOk = false; });
+  const N = f => 440 * 2 ** ((f - 69) / 12);
+  const CH = [[60, 64, 67, 72], [55, 59, 62, 67], [57, 60, 64, 69], [53, 57, 60, 65]];   // C G Am F
+  const MEL = [76, 74, 72, 74, 74, 71, 67, 71, 72, 69, 64, 72, 69, 72, 77, 76];
+  function note(f, t, v, len) {
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o2.type = 'triangle';
+    o.frequency.value = N(f); o2.frequency.value = N(f) * 2;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    const g2 = ctx.createGain(); g2.gain.value = .25;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(ctx.destination);
+    o.start(t); o2.start(t); o.stop(t + len + .05); o2.stop(t + len + .05);
+  }
+  function sched() {
+    const e = .32;
+    while (nextT < ctx.currentTime + .6) {
+      const bar = Math.floor(step / 8) % 4, k = step % 8, ch = CH[bar];
+      note(ch[[0, 1, 2, 3, 2, 1, 2, 1][k]] - 12, nextT, .09, 1.4);
+      if (k % 2 === 0) note(MEL[(Math.floor(step / 2)) % 16], nextT, .12, 1.8);
+      nextT += e; step++;
+    }
+  }
+  function boxPlay() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      ctx.resume();
+      nextT = ctx.currentTime + .05;
+      clearInterval(box); box = setInterval(sched, 150); sched();
+      boxOn = true; mus.classList.add('play');
+    } catch (e) { }
+  }
+  function boxStop() { clearInterval(box); boxOn = false; mus.classList.remove('play'); ctx && ctx.suspend(); }
+  aud.addEventListener('play', () => { mus.classList.add('play'); $('song').classList.add('spin'); });
+  aud.addEventListener('pause', () => { mus.classList.remove('play'); $('song').classList.remove('spin'); });
+  function musicOn() {
+    if (!aud.error && (fileOk || aud.readyState > 0 || aud.networkState !== 3)) { aud.volume = .7; aud.play().catch(boxPlay); } else boxPlay();
+  }
+  const playing = () => boxOn || !aud.paused;
+  document.querySelector('.vinyl').addEventListener('click', () => mus.click());
+  mus.addEventListener('click', () => {
+    if (playing()) { aud.pause(); if (boxOn) boxStop(); }
+    else musicOn();
+  });
+
+  /* ---------- Xat ---------- */
+  let timer;
+  function finish() { clearTimeout(timer); txt.textContent = LETTER; txt.classList.add('done'); paper.classList.add('done-all'); const v = $('vid'); if (v && !calm) v.play().catch(() => {}); }
+  function type() {
+    clearTimeout(timer);
+    txt.textContent = ''; txt.classList.remove('done'); paper.classList.remove('done-all');
+    if (calm) return finish();
+    const chars = Array.from(LETTER);
+    let i = 0;
+    const go = () => {
+      if (i >= chars.length) return finish();
+      const ch = chars[i++];
+      txt.textContent += ch;
+      timer = setTimeout(go, ch === '\n' ? 260 : /[.,!?—]/.test(ch) ? 180 : 32);
+    };
+    go();
+  }
+  paper.addEventListener('click', e => { if (!txt.classList.contains('done') && !e.target.closest('button')) finish(); });
+
+  env.addEventListener('click', () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    musicOn();
+    mus.classList.add('on');
+    $('hint').style.visibility = 'hidden';
+    const r = env.getBoundingClientRect();
+    setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * .3, 16), 900);
+    setTimeout(() => { $('stage').classList.add('gone'); read.classList.add('show'); read.setAttribute('aria-hidden', 'false'); type(); }, 2000);
+  });
+
+  /* ---------- Javob ---------- */
+  const rtxt = $('rtxt'), rmsg = $('rmsg'), rtg = $('rtg'), rwa = $('rwa');
+  const KEY = 'tolganay-juwap';
+  try { rtxt.value = localStorage.getItem(KEY) || ''; } catch (e) { }
+  function links() {
+    const t = rtxt.value.trim(), q = encodeURIComponent(t);
+    rtg.href = 'https://t.me/share/url?url=' + encodeURIComponent(' ') + '&text=' + q;
+    rwa.href = 'https://wa.me/?text=' + q;
+    rtg.classList.toggle('off', !t); rwa.classList.toggle('off', !t);
+  }
+  links();
+  rtxt.addEventListener('input', () => { links(); rmsg.textContent = ''; try { localStorage.setItem(KEY, rtxt.value); } catch (e) { } });
+  for (const a of [rtg, rwa]) a.addEventListener('click', e => {
+    if (!rtxt.value.trim()) { e.preventDefault(); rmsg.textContent = 'Aldın bir nárse jaz'; rtxt.focus(); return; }
+    rmsg.textContent = 'Baxadirdı tańlap, jiber';
+  });
+  $('rcp').addEventListener('click', async () => {
+    if (!rtxt.value.trim()) { rmsg.textContent = 'Aldın bir nárse jaz'; rtxt.focus(); return; }
+    try { await navigator.clipboard.writeText(rtxt.value); rmsg.textContent = 'Kóshirildi! Endi Baxadirǵa jiber'; }
+    catch (e) { rtxt.select(); rmsg.textContent = 'Belgilendi, endi kóshirip al'; }
+  });
+
+  /* ---------- Meni sevasanmi? ---------- */
+  const no = $('no');
+  runaway(no);
+  $('yes').addEventListener('click', e => {
+    const [x, y2] = mid(e.currentTarget);
+    burst(x, y2, 36);
+    setTimeout(() => burst(innerWidth / 2, innerHeight / 3, 30), 350);
+    no.style.display = 'none'; $('yes').style.display = 'none';
+    $('love').style.display = 'block';
+    if (!calm) for (let i = 0; i < 20; i++) setTimeout(float, i * 120);
+  });
+
+  $('again').addEventListener('click', () => {
+    resetRun(no); no.style.display = ''; $('yes').style.display = ''; $('love').style.display = '';
+    read.scrollTop = 0;
+    type();
+  });
+}
+</script>
+</body>
+</html>
