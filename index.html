@@ -7,7 +7,7 @@
 <title>Tolǵanayǵa xat</title>
 <meta name="claude:search" content="Bitta odam uchun yaratilgan romantik sevgi xati sahifasi (qoraqalpoq tilida): avval kichik maxfiy savol, keyin muhrlangan konvert; unga bosilsa qopqog'i ochilib xat chiqadi va matn qo'lda yozilgandek paydo bo'ladi. Xatdan keyin birga o'tgan kunlar, keyingi kutilgan kungacha qolgan vaqt, ag'dariladigan 'sevishimning 10 sababi' kartochkalari, qisqa romantik video, polaroid rasmlar galereyasi, 'Bizning qo'shig'imiz' plastinkasi, musiqa qutisi kuyi 'Meni sevasanmi?' o'yini va javob yozib Telegram yoki WhatsApp orqali yuborish joyi bor. To'q qizil tungi fon, uchib yuruvchi yuraklar. Love letter, valentine page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#2a0a16;--bg2:#4a1026;--ink:#fde8ee;--rose:#ff8fa3;--seal:#c8102e;--deep:#4a1424;--paper:#fff6f2;--pink:#f9dde3;--env:#f3cfc6;--env2:#e7b3a8;--env3:#d9998d}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -58,6 +58,21 @@ h1{font:700 clamp(42px,8vw,64px)/1.05 Caveat,cursive;margin:0 0 6px;text-align:c
 .open .letter{transform:translateY(-62%)}
 .open:hover{transform:none}
 .gone{opacity:0;pointer-events:none;transition:opacity .6s}
+
+/* Sehrli kirish */
+#magic{position:fixed;inset:0;display:block;padding:0;z-index:1;background:#0a0510;transition:opacity .9s}
+#magic.fade{opacity:0;pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+.mui{position:absolute;left:16px;right:16px;margin:0;text-align:center;pointer-events:none;transition:opacity .8s}
+.mui button{pointer-events:auto}
+.mui.hide{opacity:0}.mui.hide button{pointer-events:none}
+.msub{margin:0 0 14px;color:#ff6fb5;font-size:15px}
+.mbtn{min-height:46px;padding:0 26px;border-radius:999px;border:1px solid rgba(255,170,210,.6);background:rgba(255,79,154,.14);color:#ffe1ee;font:700 16px Manrope,sans-serif;cursor:pointer}
+.mbtn:hover{background:rgba(255,79,154,.26)}
+.mbtn:focus-visible{outline:3px solid #ff8cc6;outline-offset:3px}
+.mfor span{display:block;font:700 28px/1 Caveat,cursive;color:#ff6fb5}
+.mfor b{display:block;font:400 64px/1.25 "Great Vibes",cursive;color:#ff6fb5;text-shadow:0 0 8px rgba(255,111,181,.7)}
+.mnext{bottom:max(36px,env(safe-area-inset-bottom,0px))}
 
 /* Ochilgan xat */
 .read{position:fixed;inset:0;z-index:10;display:grid;place-items:start center;padding:24px 16px 90px;opacity:0;pointer-events:none;transition:opacity .5s}
@@ -205,20 +220,11 @@ button.b:focus-visible,.nav button:focus-visible{outline:3px solid var(--rose);o
   </div>
 </div>
 
-<main>
-  <div class="stage" id="stage">
-    <h1>Tolǵanay, saǵan xat bar</h1>
-    <p class="sub">Bul sayt tek seniń ushın jaratıldı</p>
-    <button class="env" id="env" aria-label="Konvertti ashıw">
-      <span class="back"></span>
-      <span class="letter"><i></i><i></i><i></i><i></i></span>
-      <span class="front"><b class="l"></b><b class="r"></b><b class="bt"></b></span>
-      <span class="addr"><small>Kimge:</small><b id="addr">Tolǵanayǵa</b></span>
-      <span class="flap"></span>
-      <span class="seal"><b id="ini">T</b></span>
-    </button>
-    <div class="hint" id="hint">Konvertti bas</div>
-  </div>
+<main id="magic">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="mui" id="mintro"><p class="msub">Tolǵanay, saǵan xat keldi</p><button class="mbtn" id="mbtn">Konvertti ashıw</button></div>
+  <div class="mui mfor hide" id="mfor"><span>Sen ushın</span><b id="mname">Tolǵanay</b></div>
+  <div class="mui mnext hide" id="mnextw"><button class="mbtn" id="mnext">Xattı oqıw</button></div>
 </main>
 
 <div class="read" id="read" aria-hidden="true">
@@ -330,13 +336,12 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
   /* ==================================== */
 
   const $ = id => document.getElementById(id);
-  const env = $('env'), read = $('read'), txt = $('txt'), paper = $('paper');
+  const env = $('mbtn'), read = $('read'), txt = $('txt'), paper = $('paper');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const H = '<svg class="heart" viewBox="0 0 24 24"><use href="#hr"/></svg>';
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  $('to').textContent = NAME + ',';
+  $('to').textContent = NAME + ','; $('mname').textContent = NAME;
   $('sign').textContent = SIGN;
-  $('ini').textContent = [...NAME][0].toUpperCase();
   const hr = new Date().getHours();
   $('greet').textContent = (hr < 5 ? 'Xayırlı tún' : hr < 12 ? 'Xayırlı tań' : hr < 18 ? 'Xayırlı kún' : 'Xayırlı kesh') + ', ' + NAME;
   document.querySelector('.song strong').textContent = SONG.title;
@@ -387,6 +392,7 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
     burst(...mid($('gcard')), 24);
     resetRun($('gno')); $('gno').style.display = 'none';
     gate.classList.add('off');
+    document.dispatchEvent(new Event('magic'));
     setTimeout(() => env.focus(), 600);
   }
   if (SECRET.q && SECRET.a.length) {
@@ -525,16 +531,214 @@ Bárin jaza bersem, bul uzaq boladı 📜 Sol ushın qalǵanın sen óziń maǵa
   }
   paper.addEventListener('click', e => { if (!txt.classList.contains('done') && !e.target.closest('button')) finish(); });
 
-  env.addEventListener('click', () => {
-    if (env.classList.contains('open')) return;
-    env.classList.add('open');
-    musicOn();
-    mus.classList.add('on');
-    $('hint').style.visibility = 'hidden';
-    const r = env.getBoundingClientRect();
-    setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * .3, 16), 900);
-    setTimeout(() => { $('stage').classList.add('gone'); read.classList.add('show'); read.setAttribute('aria-hidden', 'false'); type(); setTimeout(() => { document.body.classList.add('reading'); scrollTo(0, 0); }, 500); }, 2000);
-  });
+  function openLetter() {
+    read.classList.add('show'); read.setAttribute('aria-hidden', 'false'); type();
+    setTimeout(() => { document.body.classList.add('reading'); scrollTo(0, 0); }, 900);
+  }
+
+  /* ---------- Sehrli kirish: zarrachalar ---------- */
+  {
+    const magic = $('magic'), fx = $('fx'), g = fx.getContext('2d');
+    const PAL = ['#ffe9cf', '#ff4f9a', '#ff8cc6', '#ffd1e8', '#3fd18b', '#ffffff'];
+    const RGB = PAL.map(c => [1, 3, 5].map(k => parseInt(c.substr(k, 2), 16)));
+    // Bitta rang: hamma zarrachalar bir xil pushti, markazi tiniq
+    const ONE = (() => {
+      const s = document.createElement('canvas'); s.width = s.height = 32;
+      const q = s.getContext('2d'), gr = q.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, '#ffd0e6'); gr.addColorStop(.32, '#ff6fb5'); gr.addColorStop(.55, 'rgba(255,111,181,.35)'); gr.addColorStop(1, 'rgba(255,111,181,0)');
+      q.fillStyle = gr; q.fillRect(0, 0, 32, 32); return s;
+    })();
+    const GREEN = (() => {
+      const s = document.createElement('canvas'); s.width = s.height = 32;
+      const q = s.getContext('2d'), gr = q.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, '#d6ffef'); gr.addColorStop(.32, '#3ee8a0'); gr.addColorStop(.55, 'rgba(62,232,160,.35)'); gr.addColorStop(1, 'rgba(62,232,160,0)');
+      q.fillStyle = gr; q.fillRect(0, 0, 32, 32); return s;
+    })();
+    const spr = PAL.map((_, k) => k === 4 ? GREEN : ONE);
+    const off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true });
+    let W = 0, HH = 0, N = 0, X, Y, VX, VY, TX, TY, C, TC, SZ, PH, RR, RA, PX, PY, PZ, D3, IS3, stars = [];
+    let mode = 'env', raf = 0, started = false, timers = [], fall = [];
+    const fontReady = document.fonts && document.fonts.load ? document.fonts.load('100px "Great Vibes"', NAME).catch(() => {}) : Promise.resolve();
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; HH = innerHeight;
+      fx.width = Math.round(W * dpr); fx.height = Math.round(HH * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      off.width = W; off.height = HH;
+      stars = Array.from({ length: Math.round(W * HH / 5000) }, () => [Math.random() * W, Math.random() * HH, Math.random() * 1.3 + .3, Math.random() * 6.3]);
+      g.fillStyle = '#0a0510'; g.fillRect(0, 0, W, HH);
+      fall = Array.from({ length: Math.round(Math.min(110, W / 5)) }, () => [Math.random() * W, Math.random() * HH, .5 + Math.random() * 1.3, 2.5 + Math.random() * 4, Math.random() * 6.3]);
+    }
+    function alloc() {
+      N = Math.round(Math.min(3200, Math.max(1100, W * HH / 125)));
+      X = new Float32Array(N); Y = new Float32Array(N); VX = new Float32Array(N); VY = new Float32Array(N);
+      TX = new Float32Array(N); TY = new Float32Array(N); C = new Uint8Array(N); TC = new Uint8Array(N);
+      SZ = new Float32Array(N); PH = new Float32Array(N); RR = new Float32Array(N); RA = new Float32Array(N);
+      PX = new Float32Array(N); PY = new Float32Array(N); PZ = new Float32Array(N); D3 = new Float32Array(N).fill(1); IS3 = new Uint8Array(N);
+      for (let i = 0; i < N; i++) {
+        X[i] = Math.random() * W; Y[i] = Math.random() * HH;
+        SZ[i] = 4 + Math.random() * 2.5; PH[i] = Math.random() * 6.3;
+        RR[i] = .15 + Math.sqrt(Math.random()) * .85; RA[i] = Math.random() * 6.3;
+      }
+    }
+    function nearest(r, gg, b) {
+      let best = 0, bd = 1e9;
+      for (let k = 0; k < RGB.length; k++) { const d = (r - RGB[k][0]) ** 2 + (gg - RGB[k][1]) ** 2 + (b - RGB[k][2]) ** 2; if (d < bd) { bd = d; best = k; } }
+      return best;
+    }
+    function sample(draw) {
+      oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalAlpha = 1; oc.clearRect(0, 0, W, HH);
+      draw(oc);
+      const d = oc.getImageData(0, 0, W, HH).data, pts = [];
+      for (let y = 0; y < HH; y += 2) for (let x = 0; x < W; x += 2) {
+        const k = (y * W + x) * 4, a = d[k + 3];
+        if (a > 25 && Math.random() < a / 255) pts.push(x, y, nearest(d[k], d[k + 1], d[k + 2]));
+      }
+      return pts;
+    }
+    function assign(pts, from = 0, to = N) {
+      const m = pts.length / 3; if (!m) return;
+      const idx = new Uint32Array(m); for (let i = 0; i < m; i++) idx[i] = i;
+      for (let i = m - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+      for (let i = from; i < to; i++) {
+        const j = idx[(i - from) % m] * 3, extra = i - from >= m ? 1.5 : 0;
+        TX[i] = pts[j] + (Math.random() - .5) * extra; TY[i] = pts[j + 1] + (Math.random() - .5) * extra; TC[i] = pts[j + 2];
+      }
+    }
+    function heart(o, x, y, s) {
+      o.beginPath(); o.moveTo(x, y + s * .35);
+      o.bezierCurveTo(x - s * 1.1, y - s * .35, x - s * .45, y - s * 1.05, x, y - s * .45);
+      o.bezierCurveTo(x + s * .45, y - s * 1.05, x + s * 1.1, y - s * .35, x, y + s * .35); o.fill();
+    }
+    function envBox() { const ew = Math.min(W * .74, 440), eh = ew * .62; return { ew, eh, x0: W / 2 - ew / 2, y0: HH * .42 - eh / 2 }; }
+    function drawEnv(o) {
+      const { ew, eh, x0, y0 } = envBox();
+      o.globalAlpha = .08; o.fillStyle = PAL[3]; o.fillRect(x0, y0, ew, eh); o.globalAlpha = 1;
+      o.lineWidth = Math.max(2, ew / 150); o.lineJoin = o.lineCap = 'round'; o.strokeStyle = PAL[0];
+      o.strokeRect(x0, y0, ew, eh);
+      o.beginPath(); o.moveTo(x0, y0); o.lineTo(W / 2, y0 + eh * .52); o.lineTo(x0 + ew, y0);
+      o.moveTo(x0, y0 + eh); o.lineTo(x0 + ew * .36, y0 + eh * .56); o.moveTo(x0 + ew, y0 + eh); o.lineTo(x0 + ew * .64, y0 + eh * .56); o.stroke();
+      o.fillStyle = PAL[1]; heart(o, W / 2, y0 + eh * .5, ew * .065);
+      o.fillStyle = PAL[5]; o.font = `800 ${Math.round(ew * .1)}px Manrope, sans-serif`; o.textAlign = 'center'; o.textBaseline = 'middle';
+      o.fillText('SEN USHIN', W / 2, y0 + eh * .78);
+    }
+    function nameSize(maxW, maxH) { oc.font = '100px "Great Vibes", cursive'; const w = oc.measureText(NAME).width || 400; return Math.min(100 * maxW / w, maxH); }
+    function drawName(o, size, y, col) {
+      o.fillStyle = PAL[col]; o.font = `${size}px "Great Vibes", cursive`; o.textAlign = 'center'; o.textBaseline = 'middle';
+      o.fillText(NAME, W / 2, y);
+    }
+    function roseBox() {
+      const u = Math.min(W * .46, HH * .2), ns = nameSize(W * .82, HH * .11);
+      const total = 2.2 * u + 40 + ns * 1.1;
+      const top = Math.max(16, (HH - total) / 2 - 16);
+      const y0 = top + 1.05 * u, stemEnd = y0 + 1.15 * u;
+      return { u, y0, forY: stemEnd + 14, nameY: stemEnd + 44 + ns * .5, ns };
+    }
+    // 3D atirgul: g'uncha yaproqlari, poya va barglar (birlik: u)
+    function rosePoint(i, out) {
+      const r = Math.random();
+      if (r < .84) {
+        // katta ochilgan g'uncha: tashqi yaproqlar keng va pastda, ichkilari baland va tor
+        const L = Math.floor(Math.random() * 5), h = Math.random() ** .7, th = Math.random() * 6.283;
+        const base = [.15, .3, .44, .57, .68][L], tall = [.95, .9, .8, .68, .55][L], off = L * .7;
+        let R = base * (.32 + .68 * Math.sin(Math.min(1, h * 1.1) * Math.PI / 2)) * (.86 + .14 * Math.cos(5 * (th + off)));
+        let y = .02 + h * tall;
+        if (L >= 2 && h > .78) { R += (h - .78) * .55; y -= (h - .78) * .25 * (L - 1) / 3; }
+        if (Math.random() < .06) { R += Math.random() * .25; y += Math.random() * .3; }
+        out[0] = R * Math.cos(th); out[1] = y; out[2] = R * Math.sin(th); return 0;
+      }
+      if (r < .93) {
+        const y = -Math.random() * 1.15;
+        out[0] = .035 * Math.sin(y * 3) + (Math.random() - .5) * .03; out[1] = y; out[2] = (Math.random() - .5) * .03; return 4;
+      }
+      const left = Math.random() < .5, s2 = Math.random(), w = Math.sin(s2 * Math.PI) * .1 * (Math.random() * 2 - 1);
+      const by = left ? -.8 : -.52, ang = left ? 2.55 : .55;
+      out[0] = Math.cos(ang) * s2 * .42 - Math.sin(ang) * w; out[1] = by + Math.sin(ang) * s2 * .3 + Math.cos(ang) * w * .6; out[2] = (left ? -1 : 1) * s2 * .12; return 4;
+    }
+    function target() {
+      if (mode === 'env') assign(sample(drawEnv));
+      else if (mode === 'name') { const ns = nameSize(W * .86, HH * .2); assign(sample(o => drawName(o, ns, HH * .45, 2))); }
+      else if (mode === 'rose') {
+        const rb = roseBox();
+        const npts = sample(o => { o.globalAlpha = .5; drawName(o, rb.ns, rb.nameY, 2); });
+        const m = Math.min(Math.round(N * .2), npts.length / 3);
+        assign(npts, 0, m);
+        const v = [0, 0, 0];
+        for (let i = 0; i < N; i++) { IS3[i] = i >= m ? 1 : 0; if (IS3[i]) { TC[i] = rosePoint(i, v); PX[i] = v[0]; PY[i] = v[1]; PZ[i] = v[2]; } }
+      }
+      if (mode !== 'rose' && IS3) { IS3.fill(0); D3.fill(1); }
+      if (mode === 'env') { const { eh, y0 } = envBox(); $('mintro').style.top = (y0 + eh + 34) + 'px'; }
+      if (mode === 'rose') { const rb = roseBox(); $('mfor').style.top = (rb.forY - 6) + 'px'; $('mname').style.fontSize = rb.ns + 'px'; }
+    }
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      const t = now / 1000;
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = mode === 'ring' ? 'rgba(10,5,16,.4)' : '#0a0510'; g.fillRect(0, 0, W, HH);
+      g.fillStyle = '#ffffff';
+      for (const s of stars) { g.globalAlpha = .15 + .15 * Math.sin(t * 1.3 + s[3]); g.fillRect(s[0], s[1], s[2], s[2]); }
+      // tepadan tushayotgan yaltiroqlar
+      if (!calm) for (const f of fall) {
+        f[1] += f[2]; f[0] += Math.sin(t * 1.5 + f[4]) * .4;
+        if (f[1] > HH + 10) { f[1] = -10; f[0] = Math.random() * W; }
+        g.globalAlpha = .55 + .45 * Math.sin(t * 5 + f[4]);
+        g.drawImage(ONE, f[0] - f[3] / 2, f[1] - f[3] / 2, f[3], f[3]);
+      }
+      g.globalAlpha = 1;
+      if (mode === 'ring') {
+        const R = Math.min(W * .42, 300), cx = W / 2, cy = HH * .45;
+        for (let i = 0; i < N; i++) { const a = RA[i] + t * (1.2 + (1 - RR[i]) * 1.4); TX[i] = cx + Math.cos(a) * R * RR[i]; TY[i] = cy + Math.sin(a) * R * RR[i] * .34; }
+      }
+      if (mode === 'rose') {
+        const rb = roseBox(), a = calm ? .6 : t * .9, ca = Math.cos(a), sa = Math.sin(a), cx = W / 2;
+        for (let i = 0; i < N; i++) {
+          if (!IS3[i]) continue;
+          const x = PX[i] * ca - PZ[i] * sa, z = PX[i] * sa + PZ[i] * ca, sc = 3 / (3 + z);
+          TX[i] = cx + x * rb.u * sc; TY[i] = rb.y0 - PY[i] * rb.u * sc; D3[i] = sc;
+        }
+      }
+      const k = calm ? .3 : mode === 'ring' ? .03 : mode === 'rose' ? .05 : .022, fy = mode === 'env' ? Math.sin(t * 1.6) * 5 : 0;
+      for (let i = 0; i < N; i++) {
+        VX[i] = (VX[i] + (TX[i] - X[i]) * k) * .86; VY[i] = (VY[i] + (TY[i] + fy - Y[i]) * k) * .86;
+        X[i] += VX[i] + (Math.random() - .5) * .3; Y[i] += VY[i] + (Math.random() - .5) * .3;
+        if (C[i] !== TC[i] && Math.abs(TX[i] - X[i]) + Math.abs(TY[i] - Y[i]) < 60) C[i] = TC[i];
+        const d = D3[i], s = SZ[i] * d * (IS3[i] && TC[i] === 0 ? 1.5 : 1) * (.85 + .15 * Math.sin(t * 3 + PH[i]));
+        if (d !== 1) g.globalAlpha = Math.min(1, Math.max(.35, (d - .8) * 2.4));
+        g.drawImage(spr[C[i]], X[i] - s / 2, Y[i] - s / 2, s, s);
+        if (d !== 1) g.globalAlpha = 1;
+      }
+    }
+    function setMode(m) { mode = m; target(); }
+    function begin() {
+      if (mode !== 'env' || env.classList.contains('open')) return;
+      env.classList.add('open');
+      musicOn(); mus.classList.add('on');
+      $('mintro').classList.add('hide');
+      mode = 'ring';
+      for (let i = 0; i < N; i++) { TC[i] = 1 + (i % 3); const a = Math.random() * 6.3, v = 6 + Math.random() * 14; VX[i] += Math.cos(a) * v; VY[i] += Math.sin(a) * v; }
+      timers.push(setTimeout(() => fontReady.then(() => setMode('name')), calm ? 600 : 3000));
+      timers.push(setTimeout(() => setMode('rose'), calm ? 1800 : 7200));
+      timers.push(setTimeout(() => $('mfor').classList.remove('hide'), calm ? 2000 : 8600));
+      timers.push(setTimeout(() => { $('mnextw').classList.remove('hide'); $('mnext').focus({ preventScroll: true }); }, calm ? 2200 : 9600));
+    }
+    function start() {
+      if (started) return; started = true;
+      resize(); alloc(); setMode('env');
+      raf = requestAnimationFrame(frame);
+    }
+    env.addEventListener('click', begin);
+    fx.addEventListener('click', begin);
+    $('mnext').addEventListener('click', () => {
+      magic.classList.add('fade');
+      openLetter();
+      setTimeout(() => { cancelAnimationFrame(raf); raf = 0; }, 1000);
+    });
+    let rt;
+    addEventListener('resize', () => { if (!started || !raf) return; clearTimeout(rt); rt = setTimeout(() => { resize(); if (mode !== 'ring') target(); }, 200); });
+    document.addEventListener('visibilitychange', () => { if (!started || magic.classList.contains('fade')) return; if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) raf = requestAnimationFrame(frame); });
+    document.addEventListener('magic', start);
+  }
 
   /* ---------- Video faqat ko'rinib turganda o'ynaydi ---------- */
   const vid = $('vid');
