@@ -1,0 +1,9 @@
+# Story and hook
+
+Start from the user's actual goal, audience, duration, language and approved facts. Preserve a supplied script verbatim unless edits are requested. For factual shorts verify names, chronology, numbers and causal claims against reliable sources. Record uncertainties. Separate fictional staging from claims. For a visual-only request use silent beats and skip speech.
+
+1. State a single question the final shot will answer. Draft two openings internally. Prefer an unexpected visible consequence, a dangerous obstacle or a choice with stakes. Show the subject and anomaly in the first second. Avoid greetings inside the film, false suspense and revealing the answer too early.
+2. Speak naturally in the audience's language. Give each sentence one or two drawable actions. Replace ambiguous pronouns and abstractions with an actor and a verb. Build causal turns with obstacles, decisions, results and reactions. Remove any sentence whose absence changes nothing. Avoid repetitive narration of obvious visuals.
+3. Create a beat sheet with start, end, spoken words, active subject, initial state, cause, action, changed state, witness response, camera and sound. Allocate time from real audio. A five-second silent example might show instability by 0.6 s, the corrective action by 3.4 s, then the outcome and reaction. Adapt to the story. Give the payoff enough time to read.
+4. Only add an approved call to action. Place it in a natural pause after the hook and before the answer, keep the action advancing, respect the actual offer and avoid invented promises. End when the question is resolved.
+5. For staged approval obtain script approval before recording, then approval of the look and opening before producing the remainder. Final publication is separate. In automatic mode perform internal reviews and record user approvals only when given. Re-time changed lines and review both adjacent beats. Deliver the script and source notes when requested.

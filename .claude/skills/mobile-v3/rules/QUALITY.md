@@ -1,0 +1,11 @@
+# Quality gates and regression tests
+
+Keep a versioned project log. Record scene, seed, approved references, aspect, fps, duration, audio source, tests, failures, fixes and intervals not reviewed. Use PASS, FAIL, UNVERIFIED or N/A per item. Never call an unmeasured item passed.
+
+1. Validate the beat sheet and timeline. For every sentence locate the acting subject, visible cause, result and reaction. Verify facts, timing, approvals and asset rights. Make a representative still before detailed modeling. Compare silhouette, density, palette and relative scale.
+2. Run a full grey animatic, then a color sample. Review without text or voice first, then with narration. Watch at normal speed, check a six-frame-per-second strip and step through risky contacts at native delivery fps. A sheet of six stills cannot prove continuous action. Inspect endpoints and adjacent frames of every transition.
+3. Instrument custom scenes with the probes in PROBES.md. Test camera basis, route, framing, head and foot positions, held props, contacts and clearance. Cover every active beat, even when the principal actor changes. Repeat checks through every frame on final. Report absent probes. Inspect occlusions visually, since projection alone cannot detect them.
+4. Compare clean light measurements to the reference, check abrupt color and focus changes at shot boundaries and inspect at phone size. Never fix a framing failure by hiding a hand or cropping feet. Verify object count and stable identity. Inspect even an approved shot again after shared model edits.
+5. On each failure save a frame index, fix the cause, rerun the same camera and time, then check neighboring shots. Keep the previous accepted version. Never replace a working export until verification succeeds.
+6. Verify full decode, H.264 playback, expected width, height, fps, frame count, duration, motion and intended audio. Inspect detection warnings for blank, frozen or abruptly changed frames and distinguish planned cuts or holds. Check audio sync and loudness separately. Review the actual MP4 from start to end before designating it final. If playback is unavailable label the result as technically checked only.
+7. Deliver MP4, concise limits and requested source. Keep technical success, human review and publication permission separate. No automatic uploads.
