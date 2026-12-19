@@ -154,7 +154,7 @@
 
   V.profile = () => `<section class="view">
       <div class="topbar"><h1 class="serif">${esc(t('profile'))}</h1>
-        <button class="glass" data-theme="${isLight() ? 'dark' : 'light'}" aria-label="${esc(t('theme'))}">${isLight() ? I.moon : I.sun}</button></div>
+        <button class="glass" data-settheme="${isLight() ? 'dark' : 'light'}" aria-label="${esc(t('theme'))}">${isLight() ? I.moon : I.sun}</button></div>
       <div class="profile-head"><div class="avatar"><img src="img/avatar.jpg" alt=""></div>
         <div><div class="serif silver" style="font-size:22px">${esc(t('hello'))}</div><div style="font-weight:600">${esc(S.form.name || t('guest'))}</div></div></div>
       <div class="hair"></div>
@@ -162,7 +162,7 @@
       <div class="lang-mini">${['kk', 'ru', 'en'].map((k) => `<button class="${S.lang === k ? 'on' : ''}" data-lang="${k}" data-stay="1">${L[k].langName}</button>`).join('')}</div>
       <h2 class="serif" style="font-size:22px;margin:24px 0 0">${esc(t('theme'))}</h2>
       <div class="theme-opts" role="radiogroup">${[['light', I.sun, 'themeLight'], ['dark', I.moon, 'themeDark'], ['system', I.phone, 'themeSystem']].map(([k, ic, nm]) =>
-        `<button class="${S.theme === k ? 'on' : ''}" data-theme="${k}" role="radio" aria-checked="${S.theme === k}"><span class="ti">${ic}</span><b>${esc(t(nm))}</b><span class="rad"></span></button>`).join('')}</div>
+        `<button class="${S.theme === k ? 'on' : ''}" data-settheme="${k}" role="radio" aria-checked="${S.theme === k}"><span class="ti">${ic}</span><b>${esc(t(nm))}</b><span class="rad"></span></button>`).join('')}</div>
       <h2 class="serif" style="font-size:22px;margin:24px 0 4px">${esc(t('myOrders'))}</h2>
       ${S.orders.length ? S.orders.slice().reverse().map((o) => `<div class="order-row between"><div><b>${esc(t('order'))} №${o.n}</b><div class="muted" style="font-size:12px">${esc(new Date(o.at).toLocaleString(S.lang === 'en' ? 'en-GB' : 'ru-RU'))} · ${o.count} ${esc(t('items'))}</div></div><span class="price">${money(o.total)}</span></div>`).join('')
         : `<p class="muted">${esc(t('noOrders'))}</p>`}
@@ -432,8 +432,8 @@
   }
 
   app.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-add],[data-go],[data-lang],[data-cat],[data-fav],[data-addon],[data-q],[data-put],[data-line],[data-clear],[data-back],[data-mode],[data-theme],[data-locate],[data-saveaddr],[data-pay],[data-place]');
-    if (!b) return;
+    const b = e.target.closest('[data-add],[data-go],[data-lang],[data-cat],[data-fav],[data-addon],[data-q],[data-put],[data-line],[data-clear],[data-back],[data-mode],[data-settheme],[data-locate],[data-saveaddr],[data-pay],[data-place]');
+    if (!b || !app.contains(b)) return; // only the app's own buttons (the page root also carries data-theme)
     const d = b.dataset;
     if (d.add) { e.preventDefault(); e.stopPropagation(); addToCart(d.add); render(); bumpBadge(); toast(t('added')); return; }
     if (d.lang) { S.lang = d.lang; save(); render(); return; }
@@ -446,7 +446,7 @@
     if (d.clear !== undefined) { S.cart = []; S.promo = null; S.promoNote = null; save(); render(); return; }
     if (d.back !== undefined) { back(); return; }
     if (d.mode) { readForm(); S.mode = d.mode; if (S.errors) delete S.errors.address; save(); render(); return; }
-    if (d.theme) { S.theme = d.theme; save(); applyTheme(); render(); return; }
+    if (d.settheme) { S.theme = d.settheme; save(); applyTheme(); render(); return; }
     if (d.locate !== undefined) { locateMe(); return; }
     if (d.saveaddr !== undefined) { saveAddress(); return; }
     if (d.pay) { readForm(); S.pay = d.pay; save(); render(); return; }
