@@ -52,7 +52,7 @@
 
     const frame = () => {
       ctx.clearRect(0, 0, W, H);
-      const onWhite = !!document.querySelector('.lang');   // the white language screen gets soft grey-blue flakes
+      const onWhite = !!document.querySelector('.lang') || (document.documentElement.dataset.theme === 'light' && !document.querySelector('.mapview'));   // white screens get soft grey-blue flakes
       for (const f of flakes) {
         f.a += f.w; f.y += f.s; f.x += Math.sin(f.a) * 0.35;
         if (f.y > H + 6) Object.assign(f, make(true));

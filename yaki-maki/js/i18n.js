@@ -19,7 +19,15 @@ window.I18N = {
     favEmpty: 'Әзірге таңдаулы жоқ', favHint: 'Ұнаған тағамдарды жүрекше арқылы сақтаңыз',
     language: 'Тіл', myOrders: 'Менің тапсырыстарым', noOrders: 'Тапсырыс әлі жоқ', guest: 'Қонақ',
     hello: 'Сәлеметсіз бе!', noResults: 'Ештеңе табылмады', back: 'Артқа', remove: 'Өшіру', clear: 'Тазалау',
-    order: 'Тапсырыс', items: 'тағам'
+    order: 'Тапсырыс', items: 'тағам',
+    modeDelivery: 'Жеткізу', modePickup: 'Алып кету', pickupFrom: 'АЛЫП КЕТУ ОРНЫ', pickupPoint: 'YAKI MAKI филиалы',
+    pickupReady: 'Шамамен {m} минутта дайын', hours: 'Жұмыс уақыты', free: 'Тегін', onMap: 'Картадан таңдау',
+    mapTitle: 'Жеткізу мекенжайы', moveMap: 'Картаны жылжытып, үйіңізді белгілеңіз', flat: 'Үй, пәтер, кіреберіс',
+    saveAddr: 'Мекенжайды сақтау', myLoc: 'Менің орным', locFail: 'Орныңызды анықтау мүмкін болмады',
+    outside: 'Біз тек Атырау қаласында жеткіземіз', streetUnknown: 'Белгісіз көше', pickHere: 'Осы жерден алып кетемін',
+    river: 'Жайық', city: 'Атырау', theme: 'Тақырып', themeLight: 'Жарық (күндізгі)', themeDark: 'Қараңғы (түнгі)', themeSystem: 'Жүйе бойынша', fullAddr: 'Көше, үй, пәтер',
+    payCash: 'Қолма-қол ақша', payCard: 'Банк картасы', cardCourier: 'Курьерге картамен', cardCounter: 'Кассада картамен',
+    cashHint: 'Курьерге қолма-қол', cashCounter: 'Кассада қолма-қол', changeFrom: 'Қай сомадан қайтарым керек?', changePh: 'Мысалы: 10 000', noChange: 'Қайтарымсыз'
   },
   ru: {
     langName: 'Русский', loading: 'СУШИ В ПУТИ…', chooseLang: 'Выберите язык', continue: 'Продолжить',
@@ -40,7 +48,15 @@ window.I18N = {
     favEmpty: 'Пока ничего нет', favHint: 'Сохраняйте любимые блюда сердечком',
     language: 'Язык', myOrders: 'Мои заказы', noOrders: 'Заказов пока нет', guest: 'Гость',
     hello: 'Здравствуйте!', noResults: 'Ничего не найдено', back: 'Назад', remove: 'Удалить', clear: 'Очистить',
-    order: 'Заказ', items: 'блюд'
+    order: 'Заказ', items: 'блюд',
+    modeDelivery: 'Доставка', modePickup: 'Самовывоз', pickupFrom: 'САМОВЫВОЗ ИЗ', pickupPoint: 'Филиал YAKI MAKI',
+    pickupReady: 'Будет готово примерно через {m} мин', hours: 'Часы работы', free: 'Бесплатно', onMap: 'Выбрать на карте',
+    mapTitle: 'Адрес доставки', moveMap: 'Подвиньте карту, чтобы отметить ваш дом', flat: 'Дом, квартира, подъезд',
+    saveAddr: 'Сохранить адрес', myLoc: 'Моё местоположение', locFail: 'Не удалось определить местоположение',
+    outside: 'Мы доставляем только по Атырау', streetUnknown: 'Улица без названия', pickHere: 'Заберу отсюда',
+    river: 'Урал', city: 'Атырау', theme: 'Тема', themeLight: 'Светлая (дневная)', themeDark: 'Тёмная (ночная)', themeSystem: 'Как в системе', fullAddr: 'Улица, дом, квартира',
+    payCash: 'Наличные', payCard: 'Банковская карта', cardCourier: 'Картой курьеру', cardCounter: 'Картой на кассе',
+    cashHint: 'Наличными курьеру', cashCounter: 'Наличными на кассе', changeFrom: 'С какой суммы нужна сдача?', changePh: 'Например: 10 000', noChange: 'Без сдачи'
   },
   en: {
     langName: 'English', loading: 'SUSHI ON THE WAY…', chooseLang: 'Choose your language', continue: 'Continue',
@@ -61,6 +77,14 @@ window.I18N = {
     favEmpty: 'Nothing here yet', favHint: 'Tap the heart to save dishes you love',
     language: 'Language', myOrders: 'My orders', noOrders: 'No orders yet', guest: 'Guest',
     hello: 'Hello!', noResults: 'Nothing found', back: 'Back', remove: 'Remove', clear: 'Clear',
-    order: 'Order', items: 'items'
+    order: 'Order', items: 'items',
+    modeDelivery: 'Delivery', modePickup: 'Pickup', pickupFrom: 'PICK UP FROM', pickupPoint: 'YAKI MAKI branch',
+    pickupReady: 'Ready in about {m} min', hours: 'Opening hours', free: 'Free', onMap: 'Choose on map',
+    mapTitle: 'Delivery address', moveMap: 'Move the map to mark your building', flat: 'House, flat, entrance',
+    saveAddr: 'Save address', myLoc: 'My location', locFail: 'Could not find your location',
+    outside: 'We deliver in Atyrau only', streetUnknown: 'Unnamed street', pickHere: "I'll pick up here",
+    river: 'Ural', city: 'Atyrau', theme: 'Theme', themeLight: 'Light (day)', themeDark: 'Dark (night)', themeSystem: 'System default', fullAddr: 'Street, house, flat',
+    payCash: 'Cash', payCard: 'Bank card', cardCourier: 'Card to the courier', cardCounter: 'Card at the counter',
+    cashHint: 'Cash to the courier', cashCounter: 'Cash at the counter', changeFrom: 'Change from what amount?', changePh: 'For example: 10 000', noChange: 'No change needed'
   }
 };
