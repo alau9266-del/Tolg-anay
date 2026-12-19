@@ -1,0 +1,32 @@
+/* New Year look: active when <body class="ny"> (CONFIG.newYear = true). */
+:root{--snow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 32' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C4 7 12 5 20 8 C27 2 39 2 46 7 C53 1 66 2 72 8 C80 3 92 3 98 9 C106 2 119 2 126 8 C133 3 146 3 152 8 C160 2 173 3 180 9 C187 5 196 6 200 13 L200 19 C196 20 193 22 191 26 C189 30 184 30 184 25 C183 21 176 21 168 22 C160 23 152 22 147 26 C144 29 140 29 139 25 C138 21 128 21 118 22 C108 23 100 21 94 26 C91 29 86 29 86 24 C85 20 74 21 64 22 C54 23 46 21 40 26 C37 29 32 29 32 24 C31 20 22 21 12 21 C7 21 3 20 0 20 Z' fill='%23ffffff'/%3E%3Cpath d='M0 20 C3 20 7 21 12 21 C22 21 31 20 32 24 C32 29 37 29 40 26 C46 21 54 23 64 22 C74 21 85 20 86 24 C86 29 91 29 94 26 C100 21 108 23 118 22 C128 21 138 21 139 25 C140 29 144 29 147 26 C152 22 160 23 168 22 C176 21 183 21 184 25 C184 30 189 30 191 26 C193 22 196 20 200 19' fill='none' stroke='%23C9D6E3' stroke-width='1.2'/%3E%3C/svg%3E")}
+
+/* snow caps on headings */
+.ny h1.serif,.ny h2.serif{position:relative;width:fit-content;max-width:100%}
+.ny h1.serif:before,.ny h2.serif:before{content:"";position:absolute;left:-5px;right:-7px;top:-.2em;height:.5em;background:var(--snow) top/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none;z-index:1}
+.ny .lang h1:before{filter:drop-shadow(0 1px 1px rgba(120,140,160,.6));opacity:.9}
+.ny .lang h1:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 32' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C4 7 12 5 20 8 C27 2 39 2 46 7 C53 1 66 2 72 8 C80 3 92 3 98 9 C106 2 119 2 126 8 C133 3 146 3 152 8 C160 2 173 3 180 9 C187 5 196 6 200 13 L200 19 C196 20 193 22 191 26 C189 30 184 30 184 25 C183 21 176 21 168 22 C160 23 152 22 147 26 C144 29 140 29 139 25 C138 21 128 21 118 22 C108 23 100 21 94 26 C91 29 86 29 86 24 C85 20 74 21 64 22 C54 23 46 21 40 26 C37 29 32 29 32 24 C31 20 22 21 12 21 C7 21 3 20 0 20 Z' fill='%23EEF2F6'/%3E%3Cpath d='M0 20 C3 20 7 21 12 21 C22 21 31 20 32 24 C32 29 37 29 40 26 C46 21 54 23 64 22 C74 21 85 20 86 24 C86 29 91 29 94 26 C100 21 108 23 118 22 C128 21 138 21 139 25 C140 29 144 29 147 26 C152 22 160 23 168 22 C176 21 183 21 184 25 C184 30 189 30 191 26 C193 22 196 20 200 19' fill='none' stroke='%23B8C6D4' stroke-width='1.2'/%3E%3C/svg%3E")}
+
+/* snow on cards, hero photo, buttons and the bottom menu */
+.ny .card .ph,.ny .hero{position:relative}
+.ny .card .ph:after,.ny .hero:after{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:var(--snow) top/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));pointer-events:none;z-index:2}
+.ny .btn-red{background:var(--snow) top/100% 12px no-repeat,linear-gradient(180deg,#E8283F 0%,#C8102E 52%,#9E0A22 100%)}
+.ny .nav{background:var(--snow) top/100% 13px no-repeat,rgba(26,26,28,.94);background-clip:padding-box}
+.ny .li .ph{position:relative}
+.ny .li .ph:after{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:var(--snow) top/100% 100% no-repeat;pointer-events:none}
+
+/* garland of red and white lights */
+.ny .view{padding-top:calc(var(--top) + 40px)}
+.ny .pd-top{top:calc(var(--top) + 40px)}
+#garland{position:fixed;top:var(--top);left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:44px;z-index:25;pointer-events:none}
+#garland svg{position:absolute;inset:0;width:100%;height:100%}
+#garland i{position:absolute;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:50% 0;animation:blink 1.6s ease-in-out infinite}
+#garland i:before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;border-radius:2px;background:#3A3A3E}
+#garland i.r{background:radial-gradient(circle at 40% 35%,#FF8A98,#E8213D 55%,#9E0A22);box-shadow:0 0 10px 2px rgba(255,50,75,.85)}
+#garland i.w{background:radial-gradient(circle at 40% 35%,#FFFFFF,#F2F2F2 55%,#BDBDBD);box-shadow:0 0 10px 2px rgba(255,255,255,.85);animation-delay:.8s}
+@keyframes blink{0%,100%{opacity:1;filter:brightness(1.1)}50%{opacity:.45;filter:brightness(.7);box-shadow:none}}
+.ny .lang ~ #garland{opacity:1}
+
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){#snow{display:none}#garland i{animation:none}}

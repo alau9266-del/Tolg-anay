@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>YAKI MAKI</title>
+<meta name="claude:search" content="YAKI MAKI is a sushi delivery mobile web app: a running sushi mascot on the loading screen, then a white language picker (Kazakh, Russian, English), then a dark premium menu with photos, cart and checkout. Red, black and white design with glossy buttons and falling New Year snow. Similar to food delivery apps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E0F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/winter.css">
+</head>
+<body>
+<!-- loading screen: running mascot -->
+<div id="splash" aria-label="YAKI MAKI">
+  <div class="stage">
+    <div class="sp-ring"></div>
+    <div class="sp-ground"></div>
+    <div class="sp-wind" style="top:calc(20% + 80px);left:40px;width:70px"></div>
+    <div class="sp-wind" style="top:calc(20% + 120px);left:20px;width:90px;animation-delay:.25s"></div>
+    <div class="sp-wind" style="top:calc(20% + 160px);left:30px;width:60px;animation-delay:.48s"></div>
+    <div class="sp-wind" style="top:calc(20% + 210px);left:10px;width:80px;animation-delay:.15s"></div>
+    <div class="sp-shadow"></div>
+    <div class="sp-puff" style="left:118px;top:calc(20% + 268px)"></div>
+    <div class="sp-puff" style="left:140px;top:calc(20% + 272px);animation-delay:.3s"></div>
+    <div class="sp-puff" style="left:230px;top:calc(20% + 270px);animation-delay:.55s"></div>
+    <div class="sp-runner"><img src="img/mascot-run.png" alt=""></div>
+    <img class="sp-word" src="img/wordmark.png" alt="YAKI MAKI">
+    <div class="sp-load"><div class="sp-bar"><i></i></div><div class="sp-txt">SUSHI DELIVERY</div></div>
+  </div>
+</div>
+
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/app.js"></script>
+<script src="js/winter.js"></script>
+</body>
+</html>
