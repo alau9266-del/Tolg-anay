@@ -70,8 +70,11 @@
   };
 
   // ---------- routing (plain #name) ----------
-  const go = (v) => { if (location.hash === '#' + v) render(); else location.hash = v; };
+  // The app keeps its own list of screens for "back": inside some viewers (like Claude's) the browser's back is blocked.
+  const trail = [];
   const view = () => location.hash.slice(1) || 'home';
+  const go = (v) => { if (view() === v) { render(); return; } trail.push(view()); if (trail.length > 30) trail.shift(); location.hash = v; };
+  const back = () => { const v = trail.pop() || 'home'; if (view() === v) render(); else location.hash = v; };
   addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
 
   // ---------- pieces ----------
@@ -284,7 +287,7 @@
     if (!el || !LF) return;
     const pick = S.mode === 'pickup';
     const center = pick ? [C.pickup.lat, C.pickup.lng] : S.loc ? [S.loc.lat, S.loc.lng] : [C.map.lat, C.map.lng];
-    map = LF.map(el, { zoomControl: false, preferCanvas: true, maxBounds: C.map.bounds, maxBoundsViscosity: 1, minZoom: 12, maxZoom: 18 })
+    map = LF.map(el, { zoomControl: false, preferCanvas: true, inertia: false, maxBounds: C.map.bounds, maxBoundsViscosity: 1, minZoom: 12, maxZoom: 18 })
       .setView(center, pick ? 16 : S.loc ? 17 : C.map.zoom);
     map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
 
@@ -298,8 +301,17 @@
     loadStreets().then((g) => {
       if (m !== map) return;
       if (g) { drawStreets(g); if (!pick) { pickStreet(); document.getElementById('flatLabel').textContent = t('flat'); } }
-      else if (C.map.tiles) LF.tileLayer(C.map.tiles, { maxZoom: 19, className: 'dark-tiles' }).addTo(map); // no street file: online map
+      else if (C.map.tiles) { // no street file: online map; if the viewer blocks it, say so
+        LF.tileLayer(C.map.tiles, { maxZoom: 19, className: 'dark-tiles' }).once('tileerror', noMap).once('tileload', () => clearTimeout(noMap.t)).addTo(map);
+        noMap.t = setTimeout(noMap, 6000);
+      } else noMap();
     });
+  }
+  function noMap() {
+    clearTimeout(noMap.t);
+    const a = document.querySelector('.map-area');
+    const st = document.getElementById('street'); if (st && !S.street) st.textContent = t('city');
+    if (a && !a.querySelector('.nomap')) a.insertAdjacentHTML('beforeend', `<div class="nomap">${I.pin}<span>${esc(S.mode === 'pickup' ? pickupAddr() : t('noMap'))}</span></div>`);
   }
   function drawStreets(g) {
     const water = LF.layerGroup().addTo(map), roads = LF.layerGroup().addTo(map);
@@ -352,7 +364,7 @@
     S.form.address = S.address;
     if (S.errors) delete S.errors.address;
     save(); toast('✓ ' + S.address);
-    if (history.length > 1) history.back(); else go('home');
+    back();
   }
 
   // ---------- render ----------
@@ -360,7 +372,7 @@
     let v = view();
     if (!S.lang && v !== 'lang') v = 'lang';
     document.documentElement.lang = S.lang || 'ru';
-    if (map) { map.remove(); map = null; hl = null; }
+    if (map) { map.stop(); map.off(); map.remove(); map = null; hl = null; }
     app.innerHTML = v.startsWith('item-') ? V.item(v.slice(5)) : (V[v] || V.home)();
     if (v === 'map') initMap();
     const q = document.getElementById('q');
@@ -429,10 +441,10 @@
     if (d.fav) { S.fav = S.fav.includes(d.fav) ? S.fav.filter((x) => x !== d.fav) : [...S.fav, d.fav]; save(); render(); return; }
     if (d.addon) { const a = S.sel.addons; S.sel.addons = a.includes(d.addon) ? a.filter((x) => x !== d.addon) : [...a, d.addon]; render(); return; }
     if (d.q) { S.sel.qty = Math.max(1, S.sel.qty + +d.q); render(); return; }
-    if (d.put) { addToCart(d.put, S.sel.addons, S.sel.qty); S.sel = null; toast(t('added')); history.back(); return; }
+    if (d.put) { addToCart(d.put, S.sel.addons, S.sel.qty); S.sel = null; toast(t('added')); back(); return; }
     if (d.line) { const l = S.cart[+d.line]; l.qty += +d.d; if (l.qty < 1) S.cart.splice(+d.line, 1); if (!S.cart.length) S.promo = null; save(); render(); return; }
     if (d.clear !== undefined) { S.cart = []; S.promo = null; S.promoNote = null; save(); render(); return; }
-    if (d.back !== undefined) { if (history.length > 1) history.back(); else go('home'); return; }
+    if (d.back !== undefined) { back(); return; }
     if (d.mode) { readForm(); S.mode = d.mode; if (S.errors) delete S.errors.address; save(); render(); return; }
     if (d.theme) { S.theme = d.theme; save(); applyTheme(); render(); return; }
     if (d.locate !== undefined) { locateMe(); return; }
@@ -465,7 +477,7 @@
   // ---------- start ----------
   const splash = document.getElementById('splash');
   if (S.lang) document.querySelector('.sp-txt').textContent = t('loading');
-  if (!S.lang && location.hash !== '#lang') history.replaceState(null, '', '#lang');
+  if (!S.lang && location.hash !== '#lang') { try { history.replaceState(null, '', '#lang'); } catch (e) { /* the viewer may block it: render() shows the language screen anyway */ } }
   render();
   setTimeout(() => { splash.classList.add('out'); setTimeout(() => splash.remove(), 500); }, C.splashMs);
 }

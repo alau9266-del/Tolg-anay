@@ -290,3 +290,9 @@ html[data-theme="light"] .leaflet-control-attribution a{color:#333!important}
 .theme-opts button.on .rad{border:7px solid var(--red);box-shadow:0 0 10px rgba(255,60,85,.5)}
 .hero .cap{color:#fff}
 html[data-theme="light"] .pay button.on .pic{background:radial-gradient(circle at 35% 28%,#FF5A6E,#C8102E 60%,#9E0A22)}
+/* shown on the map when it cannot load (for example inside a viewer that blocks online maps) */
+.map-area .nomap{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-10%);z-index:460;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;
+  background:var(--surf);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.35}
+.map-area .nomap svg.i{color:var(--red-hi)}
+.map-area:has(.nomap) .pin,.map-area:has(.nomap) .pin-dot{display:none}
+.map-area:has(.nomap) #lmap{background:radial-gradient(circle at 50% 40%,rgba(200,16,46,.18),transparent 60%),var(--bg)}
