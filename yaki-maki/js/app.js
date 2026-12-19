@@ -474,6 +474,11 @@
     }
   });
 
+  // ---------- install on the phone: offline cache (only on a real web address, not inside a viewer frame) ----------
+  if ('serviceWorker' in navigator && window.top === window && /^(https:|http:\/\/localhost)/.test(location.href)) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* the app works without it */ });
+  }
+
   // ---------- start ----------
   const splash = document.getElementById('splash');
   if (S.lang) document.querySelector('.sp-txt').textContent = t('loading');

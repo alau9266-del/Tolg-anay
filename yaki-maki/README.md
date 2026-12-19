@@ -40,6 +40,12 @@ Xarita Leaflet (`vendor/leaflet/`) bilan chiziladi, ma'lumot OpenStreetMap'dan.
 Hozir `demo: true`: buyurtma faqat telefonning o'zida saqlanadi, hech qayerga yuborilmaydi.
 Keyingi qadam: buyurtmalarni Telegram guruhga yoki serverga yuborish (`js/app.js` → `sendOrder`).
 
+## Telefonga o'rnatish
+1. Ilova internetdagi manzilda turishi kerak (masalan GitHub Pages: `https://<login>.github.io/yaki-maki/`).
+2. iPhone: Safari'da havolani oching → "Ulashish" (kvadrat va strelka) → "На экран «Домой»" / "Add to Home Screen".
+3. Android: Chrome'da havolani oching → ⋮ menyu → "Добавить на главный экран" / "Install app".
+Bir marta ochilgandan keyin ilova internetsiz ham ochiladi (`sw.js`).
+
 ## Ishga tushirish
 Hech narsa o'rnatish shart emas: papkani istalgan statik hostingga qo'ying (GitHub Pages, Netlify).
 Kompyuterda sinash: `python3 -m http.server` va brauzerda `http://localhost:8000`.
