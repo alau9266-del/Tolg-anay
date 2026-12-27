@@ -1,4 +1,5 @@
-# py/bin/python subscribe_add.py line.wav "Subscribe, or you're opening the next one!" [at=3.967] [who=hero]
+# py/bin/python subscribe_add.py line.wav "Are you subscribed? If so, let's begin!" [at=3.967] [who=hero] [words.json]
+# words.json = [[word,start,end],...] as heard in line.wav: exact caption times. Without it the times follow the word lengths.
 # puts a spoken subscribe call into the finished sound, near the start. Run after voice_clean.py and audio.py, then build.sh.
 # at = story time between two sentences. Writes master.wav (story sound kept as master_story.wav) and src/sub.json. "off" as the only argument removes it.
 import sys,os,json,shutil,re,subprocess as sp,numpy as np
@@ -10,7 +11,7 @@ if sys.argv[1]=='off':shutil.copy('master_story.wav','master.wav');open('src/sub
 wav,line=sys.argv[1:3];at=round(float(sys.argv[3]if len(sys.argv)>3 else 3.967)*30)/30;who=sys.argv[4]if len(sys.argv)>4 else'hero'
 sp.run([sys.executable,'voice_clean.py',wav,'sub_clean.wav'],check=True)
 M=wavfile.read('master_story.wav')[1]/32768.;v=wavfile.read('sub_clean.wav')[1]/32768.
-i=np.where(np.abs(v)>.02)[0];v=v[max(0,i[0]-480):i[-1]+1400];v[-900:]*=np.linspace(1,0,900)
+i=np.where(np.abs(v)>.02)[0];i0=max(0,i[0]-480)/sr;v=v[max(0,i[0]-480):i[-1]+1400];v[-900:]*=np.linspace(1,0,900)
 act=lambda x:np.sqrt(np.mean(x[np.convolve(np.abs(x),np.ones(4800)/4800,'same')>.03]**2))
 V=wavfile.read('voice48c.wav')[1]/32768.;n=min(len(V),len(M));gain=float(np.dot(M[:n].mean(1),V[:n])/np.dot(V[:n],V[:n]));v=v*gain*act(V)/act(v)
 d=len(v)/sr;s1=.45;s2=s1+d;ck=s2-.22;ln=np.ceil((s2+.95)*30)/30;N=round(ln*sr);P=np.zeros((N,2));tt=lambda d:np.arange(int(d*sr))/sr
@@ -30,5 +31,9 @@ for w in W:
 if c:G.append(' '.join(c))
 L=[len(re.sub(r'\W','',g))+1 for g in G];t=at+s1;C=[]
 for g,l in zip(G,L):e=t+d*l/sum(L);C.append({'s':g.rstrip(',.'),'t':round(t,3),'e':round(e,3)});t=e
+if len(sys.argv)>5:
+    Z=json.load(open(sys.argv[5]));j=0
+    for c,g in zip(C,G):c['t']=round(at+s1+max(0,Z[j][1]-i0),3);j+=len(g.split());c['e']=round(at+s1+Z[j-1][2]-i0+.06,3)
+    for a,b in zip(C,C[1:]):a['e']=min(a['e'],b['t'])
 C[-1]['e']=round(at+ln-.35,3)
 json.dump({'at':at+1e-4,'len':ln,'s1':at+s1,'s2':at+s2,'click':at+ck,'s3':at+ln-.10,'who':who,'env':env,'cap':C},open('src/sub.json','w'));print('pause %.2f s at %.2f, line %.2f s, film %.2f s'%(ln,at,d,len(o)/sr))
