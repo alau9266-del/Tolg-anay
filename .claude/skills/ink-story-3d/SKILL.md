@@ -1,11 +1,13 @@
 ---
 name: ink-story-3d
-description: Make vertical story videos (Shorts, 1080x1920, 30 fps) with 2D ink characters acting in 3D Three.js sets, narrated, captioned and scored, in the way "Shield and Spear" was made. Use for remaking a reference video in this style, for a new narrated story video, for "qalqon va nayza uslubida video", or for adding a subscribe pause to such a video.
+description: Make vertical story videos (Shorts, 1080x1920, 30 fps) with 2D ink characters acting in 3D Three.js sets, narrated, captioned and scored, in the way "Diver chamber" (the model) and "Shield and Spear" were made. Use for remaking a reference video in this style, for a new narrated story video, for "qalqon va nayza uslubida video", or for adding a subscribe pause to such a video.
 ---
 
 # Ink story 3D
 
-Reply in the user's language (mostly Uzbek, Latin script). The engine in `project/` is the complete source of "Shield and Spear" with the subscribe pause: a blacksmith, two kings, messengers and guards, 13 scenes. Start a new video from it and change scenes, characters and script. Read [ERRORS.md](ERRORS.md) before planning, before the preview and before delivery: these are mistakes the user already had to correct, and they asked that none be repeated.
+**Start here:** the user chose the "diver chamber" film as the model for new videos. Read [DIVER.md](DIVER.md) and begin from `diver/`. The engine in `project/` ("Shield and Spear") remains for medieval sets, horses and the subscribe pause.
+
+Reply in the user's language (mostly Uzbek, Latin script). `project/` is the complete source of "Shield and Spear" with the subscribe pause: a blacksmith, two kings, messengers and guards, 13 scenes. Read [ERRORS.md](ERRORS.md) before planning, before the preview and before delivery: these are mistakes the user already had to correct, and they asked that none be repeated.
 
 ## Order of work
 1. **Reference first.** If the user sent a video: extract its frames and sound, list the scenes with exact start times, who stands where, who looks where, what each hand holds, the camera move, colours and the spoken words. Make only those scenes.
