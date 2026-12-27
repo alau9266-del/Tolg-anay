@@ -43,6 +43,8 @@ Needs Node, Playwright with Chromium (global) and FFmpeg. The narration and the 
 - Pacing used: a cut every 2-5 s, one continuous camera move per shot, about 0.3 s of the last pose before a cut.
 
 ## Subscribe pause
+**Every video has it, near the start.** The user asked for it on 2026-12-27 and noticed that the "diver chamber" film had been made without it. Put it straight after the first sentence (about 4 s), so the hook still comes first. Include its line in the script and in the voice price from the beginning. In `diver/` use `subscribe_add.py` (see DIVER.md); the description below is the older engine in `project/`.
+
 At about 7 s, between two sentences: music stops, the character turns to the camera and says the line in the narrator's voice, a red SUBSCRIBE button pops up, a hand taps it on the last word, it turns grey SUBSCRIBED and the bell rings, the music goes on from the same place. Button above the captions, hand never over the words.
 
 ## Publishing text

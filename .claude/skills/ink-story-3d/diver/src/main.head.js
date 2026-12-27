@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {T,M,V,PI,skU,SKY,uT,uAm,Actor,mkSky,skyM,add,lathe,box,mat} from './world.js';
 import {ss,mix,clamp,RNG} from './tex2.js';
 import {canv,CW,PPM} from './char.js';
+import SB from './sub.json';
 import * as K from './kit.js';import {tube,door,TY,FL as FY,cloth} from './tub.js';import * as X from './deep.js';import {ship,CRT} from './ship.js';
 const {C,P,std,ringZ,latZ,lat,cyl,pipe,torus,bolts,label,wheel,gauge,can}=K;
 const W=1080,HH=1920,SC=+(new URLSearchParams(location.search).get('s')||1),RW=W*SC|0,RH=HH*SC|0;
@@ -29,6 +30,6 @@ const fM=pass(`uniform sampler2D a,bl;uniform float uE,uTm,uF,uVg,uCt,uSa;unifor
 const ptM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{h:{value:RH}},vertexShader:'attribute float sz;attribute vec4 q;varying vec4 c;uniform float h;void main(){c=q;vec4 p=modelViewMatrix*vec4(position,1.);gl_PointSize=min(sz*h*1.37/max(-p.z,.1),90.);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec4 c;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.0,r);gl_FragColor=vec4(c.rgb*a*a*c.a,a*c.a);}'});
 const mkP=S=>{const g=new THREE.BufferGeometry(),n=420;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('sz',new THREE.BufferAttribute(new Float32Array(n),1));g.setAttribute('q',new THREE.BufferAttribute(new Float32Array(n*4),4));const o=new THREE.Points(g,ptM);o.frustumCulled=false;S.add(o);return{o,n:0,g,begin(){this.n=0},put(x,y,z,s,r,gg,b,a){const i=this.n++;if(i>=420)return;g.attributes.position.setXYZ(i,x,y,z);g.attributes.sz.setX(i,s);g.attributes.q.setXYZW(i,r,gg,b,a)},end(){for(const k of['position','sz','q'])g.attributes[k].needsUpdate=true;g.setDrawRange(0,Math.min(this.n,420))}}};
 const blob=(()=>{const c=canv(128,128),g=c.getContext('2d'),q=g.createRadialGradient(64,64,4,64,64,62);q.addColorStop(0,'rgba(14,6,20,.85)');q.addColorStop(.5,'rgba(14,6,20,.42)');q.addColorStop(1,'rgba(14,6,20,0)');g.fillStyle=q;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
-let focus=5,dof=.02;const look=(p,q,f,k=.022,fov=40)=>{cam.position.set(...p);cam.up.set(0,1,0);cam.fov=fov;cam.lookAt(...q);focus=f;dof=k};
+let SUBK=0,SUBT=0,SUBP=null,focus=5,dof=.02;const look=(p,q,f,k=.022,fov=40)=>{cam.position.set(...p);cam.up.set(0,1,0);cam.fov=fov;cam.lookAt(...q);focus=f;dof=k};
 const setL=(L,dir,at,o)=>{L.k.position.copy(at).addScaledVector(V(...dir).normalize(),50);L.k.target.position.copy(at);L.k.color.set(o.kc);L.k.intensity=o.k;L.h.color.set(o.sc);L.h.groundColor.set(o.gc);L.h.intensity=o.h;L.r.position.copy(at).add(V(...o.rd).multiplyScalar(20));L.r.color.set(o.rc);L.r.intensity=o.r};
 const grade=(e,r,g,b,vg=.34)=>{FL.uE.value=e;FL.uTint.value.set(r,g,b);FL.uVg.value=vg;FL.uSh.value.set(.010,.002,.020)};

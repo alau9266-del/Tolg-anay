@@ -52,6 +52,8 @@ Go through this list on stills and on the preview. Every line was a real correct
 - A lathe or cone drawn with the profile in the wrong order shows its inside. Reverse the points.
 - Gauges seen from behind showed mirrored numbers. Close the back.
 - A video was checked before the encoder had finished. Wait for its end, then check and send.
+- The subscribe call was forgotten. Every video has it near the start.
+- After the pause the old caption came back. Captions that began before it stay off.
 
 **Working with the user**
 - Do not start the full render before the user says so.

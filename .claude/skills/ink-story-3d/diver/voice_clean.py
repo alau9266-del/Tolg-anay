@@ -1,9 +1,11 @@
 # clearer narration: remove mud, bring presence up, tame s/sh, even level, no added room
-import numpy as np
+# voice_clean.py [in.wav out.wav] : without arguments voice48.wav -> voice48c.wav
+import sys,numpy as np
 from scipy.io import wavfile
 from scipy.signal import lfilter,butter,sosfiltfilt
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
-sr=48000;x=wavfile.read('voice48.wav')[1]/32768.
+I,O=(sys.argv[1:3]if len(sys.argv)>2 else('voice48.wav','voice48c.wav'))
+sr=48000;x=wavfile.read(I)[1]/32768.
 def pk(x,f,g,q):
     A=10**(g/40);w=2*np.pi*f/sr;a=np.sin(w)/2/q;c=np.cos(w);return lfilter(np.array([1+a*A,-2*c,1-a*A])/(1+a/A),np.array([1+a/A,-2*c,1-a/A])/(1+a/A),x)
 def hs(x,f,g):
@@ -19,4 +21,4 @@ x=hs(x,10500,4.0)
 # two gentle compressors
 for ms,th,ra in((12,-19,2.2),(180,-22,1.6)):
     l=20*np.log10(env(x/np.abs(x).max(),ms));gr=np.maximum(0,l-th)*(1-1/ra);gr=uniform_filter1d(gr,int(.012*sr));x=x*10**(-gr/20)
-x=x/np.abs(x).max()*.92;wavfile.write('voice48c.wav',sr,(x*32767).astype(np.int16))
+x=x/np.abs(x).max()*.92;wavfile.write(O,sr,(x*32767).astype(np.int16))
