@@ -1,0 +1,47 @@
+---
+name: ink-story-3d
+description: Make vertical story videos (Shorts, 1080x1920, 30 fps) with 2D ink characters acting in 3D Three.js sets, narrated, captioned and scored, in the way "Shield and Spear" was made. Use for remaking a reference video in this style, for a new narrated story video, for "qalqon va nayza uslubida video", or for adding a subscribe pause to such a video.
+---
+
+# Ink story 3D
+
+Reply in the user's language (mostly Uzbek, Latin script). The engine in `project/` is the complete source of "Shield and Spear" with the subscribe pause: a blacksmith, two kings, messengers and guards, 13 scenes. Start a new video from it and change scenes, characters and script. Read [ERRORS.md](ERRORS.md) before planning, before the preview and before delivery: these are mistakes the user already had to correct, and they asked that none be repeated.
+
+## Order of work
+1. **Reference first.** If the user sent a video: extract its frames and sound, list the scenes with exact start times, who stands where, who looks where, what each hand holds, the camera move, colours and the spoken words. Make only those scenes.
+2. **Script and voice.** Show the text. Say what the voice will cost and wait for approval before spending credits, unless the user has already approved it for this video. Get word timings with the audio. Whispered lines are really whispered. Narration is the clock: every cut and gesture hangs on a word.
+3. **Timing.** `voice_build.py` turns narration, words and a plan into `voice48.wav` and `src/voice.json` (`c` captions, `env` mouth level per frame, `cut` scene starts, `T` named moments, `END`).
+4. **Scenes.** Edit `src/main.js`. Check with `stills.sh`; put reference and own stills side by side.
+5. **Sound.** Edit `audio.py`, run it, get `master.wav`. Music stays 12-17 dB below the voice.
+6. **Moving preview** of the risky parts with `preview.sh`. Fix errors without being asked, then show it.
+7. **Wait.** Start the full render only when the user says so ("Render boshla demagunimcha boshlama").
+8. **Render, check, encode, look, send.** `render.sh` in the background (about 55-60 frames a minute with three browsers, so about 35 minutes for 60 s), `check.py`, contact sheets of all scenes, `encode.sh`, then send the MP4. For a change in one part, move only those frames away and render again; to insert time, shift by a whole number of frames, link the old frames and redraw both sides of the join.
+9. **Report** plainly: what was checked, what was not (the sound can be measured, not heard), credits spent. Never publish or push without the user's word.
+
+## Commands
+```sh
+S=.claude/skills/ink-story-3d/project
+bash $S/setup.sh <new folder in the scratchpad>   # copies the engine, installs three, esbuild, numpy, scipy, pillow
+cd <folder>
+py/bin/python voice_build.py narration.wav words.json plan.json
+py/bin/python audio.py
+bash build.sh && bash stills.sh .4 5 out/a.jpg 0.3 1.5 4 9
+bash preview.sh 6 13.5 out/preview.mp4
+bash render.sh && py/bin/python check.py && bash encode.sh film.mp4
+```
+Needs Node, Playwright with Chromium (global) and FFmpeg. The narration and the bought music are not in the skill: put the new voice through `voice_build.py`; `mus/a.wav` is optional, without it `audio.py` synthesises a plucked tune.
+
+## How the engine works
+- `src/world.js`: sets (`F` = forge and yard, `B` = outdoors with bridge, hills, castle), procedural PBR materials, fire, sky, props (`shield`, `spear`, `hammer`).
+- `src/char.js`: characters drawn on canvas from a pose in metres. `CAST` holds the looks. Ids: `smith kblue kred cblue cred` and the guards. Two layers, body and front hands, so an object can pass between them.
+- `src/main.js`: `scene(T)` has one block per scene; `t` = time in the scene, `T` = time in the film, `Q.name` = named moment, `E(a,b,t)` = smooth step, `act(id,x,z,pose,yaw)` places a character, `look(position,target,focus,blur)` sets the camera. Everything is a pure function of time, so any frame can be redrawn alone.
+- Pose: `look tilt lean bob hop gx gy blink brow browUp open smile mouth oh fear pale sweat mark L R feet hold`. `hold:[['R',worldPoint,axis]]` closes the fingers round an object: always use it for held things. `mouth:talk(T)` follows the voice.
+- `caption(t)`: two or three words on the spoken word, key words yellow. `subscribe(t)`: the button, driven by `Q.s0` pause starts, `s1` line starts, `click`, `go` second sentence, `s2` line ends, `s3` story goes on.
+- `FAST` lists the only windows with motion blur. Keep slow or important objects out of it.
+- Pacing used: a cut every 2-5 s, one continuous camera move per shot, about 0.3 s of the last pose before a cut.
+
+## Subscribe pause
+At about 7 s, between two sentences: music stops, the character turns to the camera and says the line in the narrator's voice, a red SUBSCRIBE button pops up, a hand taps it on the last word, it turns grey SUBSCRIBED and the bell rings, the music goes on from the same place. Button above the captions, hand never over the words.
+
+## Publishing text
+On request give title, description, tags and a pinned comment in the language of the video, each in its own code block.
