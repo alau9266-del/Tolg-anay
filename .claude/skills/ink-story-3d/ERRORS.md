@@ -39,6 +39,20 @@ Go through this list on stills and on the preview. Every line was a real correct
 - The tapping hand covered the caption.
 - Tests ran with a Python without scipy and drew old frames. Use `py/bin/python`, and read errors before looking at pictures.
 
+**From the "diver chamber" film**
+- The film seemed to freeze: 15 fps. Previews and finals at 30 fps, and no still camera.
+- People looked like paper from the side. Turn them to the camera.
+- Legs crooked or too short. Straight standing leg, knee folds in the step, legs long enough for the head.
+- Heads of seated people went into the wall. Check people against pipes, shelves and door frames in every pose.
+- A person leaving walks with the back to the camera, at the reference's distance.
+- Money looked like a picture. Things people hold have thickness, layers and a shadow.
+- The pipe's break and the hose job were unclear. Bring the object near, show the hole, show the connection and the flow.
+- The sea was flat with stripes. Dark water, real waves, foam at the hull.
+- The voice was unclear. No reverb on it, more presence, softer s/sh, quieter music.
+- A lathe or cone drawn with the profile in the wrong order shows its inside. Reverse the points.
+- Gauges seen from behind showed mirrored numbers. Close the back.
+- A video was checked before the encoder had finished. Wait for its end, then check and send.
+
 **Working with the user**
 - Do not start the full render before the user says so.
 - Say the price before spending credits; report what was spent.
