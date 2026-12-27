@@ -23,6 +23,13 @@ bash render.sh ff 1.5 && bash encode.sh ff out/final.mp4 1080      # about an ho
 ```
 Frames already there are skipped. After a change, copy only the unchanged ranges to a new folder and render the rest.
 
+## Subscribe call near the start (always)
+```sh
+py/bin/python subscribe_add.py line.wav "Subscribe, or you're opening the next one!" 3.967 hero   # after audio.py
+bash build.sh && S=.6 bash sheet.sh out/s.jpg 6 330 3.95 4.15 4.45 5.6 6.8 7.0 7.7 8.03
+```
+`line.wav` is the line in the narrator's voice (quote the price first), `3.967` a story time between two sentences, `hero` a person who is in that shot, awake, with free hands. The story and its music stand still, the camera glides to the person, they turn to the viewer, wave and say the line, the button pops up, a hand taps it on the last word, the bell rings, the camera glides back and the story goes on. Story times in the shots stay as they were; the film gets longer by `len` in `src/sub.json`. Shape the line to the story, keep it under 3 s. `subscribe_add.py off` removes it. If the film was already rendered, keep the frames before the pause, shift the later ones by `len*30` and draw the pause and the first second after it.
+
 ## Code
 - `build.sh` joins `src/main.head.js`, `main.tail.js`, `main.vid.js`, `main.one.js`, `main.end.js` into `src/main.js`. Never edit `main.js`. A later `SH(start,fn)` replaces an earlier shot with the same start, so `main.one.js` wins over `main.vid.js`.
 - `char.js` people on canvas (pose in metres; `p.turn` turns the back to the camera, `p.lg` lengthens the legs, `walk()` steps with a straight standing leg and a folding knee). `world.js`, `kit.js` materials and parts, `tub.js` chamber, `ship.js`, `deep.js` sea floor and pipe, `tex*.js` textures.
