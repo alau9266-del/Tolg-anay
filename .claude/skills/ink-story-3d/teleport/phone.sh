@@ -1,0 +1,2 @@
+# phone.sh <4k.mp4> <out.mp4> : Full HD copy that every phone opens (H.264 High 4.1, at most 6 Mbit/s, about 45 MB a minute)
+ffmpeg -v error -y -i $1 -vf "scale=1080:1920:flags=lanczos,format=yuv420p" -r 30 -c:v libx264 -preset medium -profile:v high -level 4.1 -crf 21 -maxrate 6M -bufsize 10M -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -tag:v avc1 -c:a aac -b:a 160k -ar 44100 -ac 2 -movflags +faststart $2&&ls -l $2
