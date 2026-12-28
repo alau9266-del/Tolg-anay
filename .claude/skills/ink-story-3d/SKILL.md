@@ -1,9 +1,11 @@
 ---
 name: ink-story-3d
-description: Make vertical story videos (Shorts, 1080x1920, 30 fps) with 2D ink characters acting in 3D Three.js sets, narrated, captioned and scored, in the way "Diver chamber" (the model) and "Shield and Spear" were made. Use for remaking a reference video in this style, for a new narrated story video, for "qalqon va nayza uslubida video", or for adding a subscribe pause to such a video.
+description: Make vertical story videos (Shorts, 1080x1920, 30 fps) with 2D ink characters acting in 3D Three.js sets, narrated, captioned and scored, in the way "Diver chamber" (the model) and "Shield and Spear" were made. Use for remaking a reference video in this style, for a new narrated story video, for a science or "what if" story, for a 4K Short, for "qalqon va nayza uslubida video", or for adding a subscribe pause to such a video.
 ---
 
 # Ink story 3D
+
+**Newest film:** "teleport", 4K, photo-textured sets, labels, split screen, poster: read [TELEPORT.md](TELEPORT.md) and begin from `teleport/` for science and "what if" stories.
 
 **Start here:** the user chose the "diver chamber" film as the model for new videos. Read [DIVER.md](DIVER.md) and begin from `diver/`. The engine in `project/` ("Shield and Spear") remains for medieval sets, horses and the subscribe pause.
 

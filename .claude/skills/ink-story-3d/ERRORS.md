@@ -55,6 +55,17 @@ Go through this list on stills and on the preview. Every line was a real correct
 - The subscribe call was forgotten. Every video has it near the start.
 - After the pause the old caption came back. Captions that began before it stay off.
 
+**From the "teleport" film**
+- Pictures lacked realism. Photo textures (Poly Haven, CC0), real models, reflections, soft shadows; the people stay ink drawings.
+- The camera only ever looked from the front. Vary it: from the side, above, behind, near and far.
+- The voice had long pauses and no life; then, sped up, the film was too fast to follow. Cut dead pauses, but leave a short one after each thought, and keep camera moves small.
+- The film was hard to understand. Labels for the place, tags for who is who, split screen for "at the same time", wider framing.
+- In the split screen the person appeared twice for a quarter of a second. Look at transitions frame by frame, not only at the finished state.
+- Black frames after memory ran out were saved as good ones. Compare the film with the approved preview, all frames.
+- "4K" was first only a larger 3D picture shrunk to Full HD. Check the size with ffprobe.
+- The 4K file did not open on the phone. Send a Full HD copy.
+- The poster at the end must not be forgotten.
+
 **Working with the user**
 - Do not start the full render before the user says so.
 - Say the price before spending credits; report what was spent.
