@@ -66,6 +66,17 @@ Go through this list on stills and on the preview. Every line was a real correct
 - The 4K file did not open on the phone. Send a Full HD copy.
 - The poster at the end must not be forgotten.
 
+**From the "painted horse" film**
+- Colours were pale beside the reference. Compare still by still and measure patches; the user wants bright, clean, saturated colour.
+- Light bounced off everything as if it were plastic. Matt materials, weak environment light, no white haze on wood, cloth and hair.
+- Faces could not be read: eyes and mouth too thin and small. Then they had too much light on them. Bigger features, even light.
+- While taking away the glare the people became dark ("odamchalarni rasvo qilyapsan"): dark gradients had been painted on coats and trousers. Never darken the people to fix the light of the scene.
+- After that the picture was dull ("Xira bolmasin"): storm sky, mud and floor were darker than in the reference. Correct the place that differs, not everything at once.
+- A tint left over from an old look made faces bluish in one shot. After a change of the look check all scenes, not one.
+- Backgrounds were too close. Match the distance of things to the reference before the colours.
+- 4K was asked for, then would not open on the phone. Full HD first, unless the user asks otherwise after hearing this.
+- Pauses in the voice and a film longer than the reference. Same length and same line times as the reference.
+- The code folder was rebuilt while a render was running, and frames of two versions mixed. Render from a folder nobody touches; put trial versions elsewhere.
 **Working with the user**
 - Do not start the full render before the user says so.
 - Say the price before spending credits; report what was spent.

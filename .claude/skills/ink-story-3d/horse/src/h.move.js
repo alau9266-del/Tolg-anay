@@ -23,7 +23,7 @@ const MS={
   return S},
  // gallop in the rain: stretch, carry, gather; the rider takes the shock with hips, spine, neck
  gallop:t=>{const S=rainT();al(S,RAINL,[0,1,0],[-.3,1,.7]);lk(0.82,.24,0.76,.10,.02);const s0=.93,v=gspeed('gallop',s0),xh=t=>8.2-v*t;cams(1.47+.02*Math.sin(t*5),.53,8.5,{f:8.5,x:xh(t)+.25*Math.sin(t*.9)-.35});
-  const z=onG(.4,.755)[1],ph=t/GT.gallop[2],h=horse(S,0,xh(t),z,{c:'white',c2:'brown',mask:streak(.35+.09*t),flip:1,gait:'gallop',ph,cloth:c7,brow:'#d8231f',rein:[.34,1.70]},0,s0);
+  const z=onG(.4,.755)[1],ph=t/GT.gallop[2],h=(TAPEOFF(S),horse)(S,0,xh(t),z,{c:'white',c2:'brown',mask:WSH(wash2(-.25,2.0,t),11),flip:1,gait:'gallop',ph,cloth:c7,brow:'#d8231f',rein:[.34,1.70]},0,s0);
   rider(S,0,'heroJ',h,{look:-.2,gx:-.3+.5*EZ(1.2,1.5,t),gy:-.6*EZ(1.2,1.5,t),fear:.8,grit:1,open:1.25,browUp:.8,brow:-.6,lean:-.12,L:[-.36,.92,1],R:[.18,.92,1]});hoofs(S,'gallop',xh,z,s0,-1,t,0x8a7a74);kick(S,'gallop',xh,z,s0,-1,t,{n:26,vx:2.4,vy:3.3,s:.050,c:[0x4a3428,0x5e4436,0x3a2820,0xb4c0d0]});rain(S);return S},
  // the slow winner walks in, the boy sways and cheers
  winner:t=>{const S=sunT();al(S,SUN,[0,1,0],[-.72,.58,.62]);lk(0.937,.32,0.699,.05,0.030);cams(1.6,.60,9.1,{f:9});S.userData.time('05:00');
