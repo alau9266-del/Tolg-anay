@@ -9,6 +9,8 @@ description: Make vertical story videos (Shorts, 1080x1920, 30 fps) with 2D ink 
 
 **Start here:** the user chose the "diver chamber" film as the model for new videos. Read [DIVER.md](DIVER.md) and begin from `diver/`. The engine in `project/` ("Shield and Spear") remains for medieval sets, horses and the subscribe pause.
 
+**Camera, skeleton, effects:** before planning shots read [MOTION.md](MOTION.md): which camera move fits which beat, bone animation for people and horses, contact shadows, particles. Code in `motion/`.
+
 Reply in the user's language (mostly Uzbek, Latin script). `project/` is the complete source of "Shield and Spear" with the subscribe pause: a blacksmith, two kings, messengers and guards, 13 scenes. Read [ERRORS.md](ERRORS.md) before planning, before the preview and before delivery: these are mistakes the user already had to correct, and they asked that none be repeated.
 
 ## Order of work
