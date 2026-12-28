@@ -1,0 +1,3 @@
+# finhd.sh <dir> <out.mp4> : one Full HD file that opens on phones and keeps its quality (H.264 High 4.1)
+cd "$(dirname "$0")";D=$1;C="scale=1080:1920:flags=lanczos:out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p"
+ffmpeg -v error -y -framerate 30 -start_number 0 -i $D/%05d.jpg -loop 1 -framerate 30 -t 0.5 -i $D/poster.jpg -i master.wav -filter_complex "[0:v]$C[a];[1:v]$C[b];[a][b]concat=n=2:v=1[v]" -map "[v]" -map 2:a -r 30 -c:v libx264 -preset ${PR:-slow} -profile:v high -level 4.1 -crf ${CRF:-17} -maxrate 14M -bufsize 20M -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -tag:v avc1 -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart $2&&ls -l $2

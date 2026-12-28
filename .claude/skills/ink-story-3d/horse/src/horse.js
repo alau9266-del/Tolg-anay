@@ -8,8 +8,8 @@ const sh=(h,k)=>{const n=parseInt(h.slice(1),16),f=v=>clamp(k>0?v+(255-v)*k:v*(1
 const A=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
 const rn=s=>{let a=s*7919+13;return()=>{a=(a*16807)%2147483647;return a/2147483647}};
 export const COAT={
- brown:{b:'#7a5136',m:'#352018',h:'#3a2c30',z:'#4c2b20',e:'#a8705a'},
- slow:{b:'#6c4a34',m:'#2f1d17',h:'#3d3136',z:'#452a20',e:'#8c5c48'},
+ brown:{b:'#7d4e31',m:'#3c251b',h:'#3a2c30',z:'#4c2b20',e:'#a8705a'},
+ slow:{b:'#6f4932',m:'#35221a',h:'#3d3136',z:'#452a20',e:'#8c5c48'},
  white:{b:'#f3efe9',m:'#d9d3d0',h:'#5a5560',z:'#d8c6c2',e:'#f0b8b0'},
  bay:{b:'#8c5a34',m:'#3a2016',h:'#3a2c30',z:'#5e3420',e:'#c98a62'},
  gold:{b:'#bc7434',m:'#e9b765',h:'#4a3a34',z:'#8a4a24',e:'#e8a878'},

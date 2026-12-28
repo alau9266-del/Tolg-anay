@@ -1,15 +1,26 @@
 ---
 name: ink-story-3d
-description: Make vertical story videos (Shorts, 1080x1920, 30 fps) with 2D ink characters acting in 3D Three.js sets, narrated, captioned and scored, in the way "Diver chamber" (the model) and "Shield and Spear" were made. Use for remaking a reference video in this style, for a new narrated story video, for a science or "what if" story, for a 4K Short, for "qalqon va nayza uslubida video", or for adding a subscribe pause to such a video.
+description: The user's single video skill. Makes vertical story videos and 3D Shorts (1080x1920, 30 fps) built from code with Three.js, with 2D ink characters in 3D sets, narration, captions, music. Holds the film engines (Shield and Spear, diver chamber, teleport, painted horse), 30 camera moves, skeletal animation, the 12-step technique ladder (displacement, modelling, instancing, normal maps, PBR, shadow map, ambient occlusion, HDRI, volumetric fog, particles, bloom, colour grading, raymarching, slope masking, destruction) and what was learned from five example projects (dragon, ship, train, leopard, city). Use for remaking a reference video, a new narrated story, a science or "what if" story, a cinematic 3D scene, "boxes to realistic" step-by-step videos, prompts such as "Create a three.js scene, vertical 9:16", camera moves, a poster or a subscribe pause, "qalqon va nayza uslubida video", "drakon", "keme", "poyezd", "barys", "ot videosi".
 ---
 
-# Ink story 3D
+# Ink story 3D: everything in one place
 
-**Newest film:** "teleport", 4K, photo-textured sets, labels, split screen, poster: read [TELEPORT.md](TELEPORT.md) and begin from `teleport/` for science and "what if" stories.
+The user asked on 2026-12-28 to bring together all they had sent and all that was learned from their films into this one skill. Read only what the task needs:
 
-**Start here:** the user chose the "diver chamber" film as the model for new videos. Read [DIVER.md](DIVER.md) and begin from `diver/`. The engine in `project/` ("Shield and Spear") remains for medieval sets, horses and the subscribe pause.
+| Task | Read | Code |
+|---|---|---|
+| Any film: before planning, before the preview, before delivery | [ERRORS.md](ERRORS.md) | |
+| New narrated story film (the user's chosen model) | [DIVER.md](DIVER.md) | `diver/` |
+| Remake with exact colours, outdoors, horses, crowds, rain (newest engine) | [HORSE.md](HORSE.md) | `horse/` |
+| Science, "what if", labels, split screen, 4K, scanned objects | [TELEPORT.md](TELEPORT.md) | `teleport/` |
+| Medieval sets, forge, kings, subscribe button | below | `project/` |
+| Choosing camera moves, bones, contact shadows | [MOTION.md](MOTION.md) | `horse/src/` |
+| Making sets and weather realistic, the 12 prompts, step-by-step video | [TECHNIQUES.md](TECHNIQUES.md) | `horse/src/`, `diver/src/` |
+| A cinematic 3D scene without ink people, or a film from one of the five projects | [KITS.md](KITS.md) | `kit_run.cjs` |
 
-**Camera, skeleton, effects:** before planning shots read [MOTION.md](MOTION.md): which camera move fits which beat, bone animation for people and horses, contact shadows, particles. Code in `motion/`.
+Always: ink people stay 2D, camera never frozen, one move per shot, subscribe line near the start, poster at the end, own or licensed sound, price before credits, no full render and no publishing without the user's word, one finished file sent as soon as it is ready.
+
+# The common method and the engine of "Shield and Spear"
 
 Reply in the user's language (mostly Uzbek, Latin script). `project/` is the complete source of "Shield and Spear" with the subscribe pause: a blacksmith, two kings, messengers and guards, 13 scenes. Read [ERRORS.md](ERRORS.md) before planning, before the preview and before delivery: these are mistakes the user already had to correct, and they asked that none be repeated.
 
