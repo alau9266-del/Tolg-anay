@@ -1,0 +1,8 @@
+// ================= particles: pure functions of time (any frame can be drawn alone)
+const cl=(h)=>{const c=new THREE.Color(h);return[c.r,c.g,c.b]};
+// dust motes / pollen floating in the air between camera and subject
+function motes(S,n,col,o={}){if(!FXO.part)return;const P=sceneOf.get(S).P,r=RNG(o.seed||21),t=uT.value,[a,b,c]=cl(col),w=o.w||2.6,z0=o.z0===undefined?-2.5:o.z0,z1=CF.zc-(o.near||1.7);for(let i=0;i<n;i++){const X=r(),Y=r(),Z=r(),q=r(),v=r();const x=CF.x+((X+t*(.010+.012*v)+1)%1-.5)*2*w+.10*Math.sin(t*.7+i),y=((Y+t*(.006+.010*q))%1)*(o.h||3.2),z=z0+(z1-z0)*Z+.12*Math.sin(t*.5+i*1.7),tw=.45+.55*Math.sin(t*(1.1+v)+i*2.1)**2,e=Math.min(1,y/.25)*Math.min(1,((o.h||3.2)-y)/.4);P.put(x,y,z,(o.s||.013)*(.6+.9*q*q),a,b,c,(o.a||.5)*tw*e)}}
+// clods, drops or straw thrown by every landing hoof
+function kick(S,g,x,z,s,f,t,o){if(!FXO.part)return;const N=solid(S),[Sx,,T]=GT[g],of=g==='gallop'?[.02,.14,.52,.66]:[0,.5,.25,.75],C=o.c.map(cl);for(let i=0;i<4;i++)for(let n=Math.floor(t/T+of[i]);n>t/T+of[i]-2.2;n--){const tk=(n-of[i])*T,a=t-tk;if(a<0||a>.9)continue;const r=RNG(n*31+i*7+3),x0=x(tk)+f*s*((i<2?-.56:.50)+Sx/2-.10);for(let k=0;k<o.n;k++){const vx=-f*(o.vx||1.6)*(r()*1.25-.25),vy=(o.vy||2.4)*(.35+.65*r()),vz=(r()-.35)*1.1,sz=o.s*(.45+r()*r()*1.3),c=C[r()*C.length|0],y=.03+vy*a-4.9*a*a;if(y<.0)continue;N.put(x0+vx*a,y,z+.12+vz*a,sz,...c,1)}}}
+// paint drops falling from the brush
+function drips(S,P,t,T,on){if(!FXO.part)return;const N=solid(S),c=cl(0x6b3216);for(let n=Math.floor(t/T);n>t/T-4;n--){const tk=n*T,a=t-tk;if(a<0||a>.8||n<0)continue;const q=P(tk),r=RNG(n+5);if(!q||!on(tk))continue;const y=q[1]-.07-4.9*a*a;if(y<.01)continue;N.put(q[0]+(r()-.5)*.05,y,q[2]+.02,.030+.014*r(),...c,1)}}
