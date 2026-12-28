@@ -29,41 +29,7 @@ Choose by what the sentence does, not for variety. One move per shot, one main a
 
 Others for new films: point of view (hands in frame, no face), selfie, FPV through a passage, drone rise, rack focus (needs two clearly different depths), overhead spiral, silhouette in a bright opening, walk-away on the centre line. A full 360 orbit does not work with flat sprites: keep arcs under about 20 degrees.
 
-## All 30 moves of the user's guide
-Lens = full-frame equivalent. Each shot: one path, one action, three beats (start, change, settle and hold).
-
-| Move | Lens | Path | Good for |
-|---|---|---|---|
-| Vertical Arc | 28 | from straight above, forward and down 90 degrees to eye level | opening that turns a map into a place |
-| Backward Tracking | 35 | back at walking speed, face in frame | someone walks and thinks |
-| Crane Down | 28 | high to eye level while going forward | arrival in a big place |
-| POV | 24 | first person, light walking bounce, hands may enter | the viewer is the hero |
-| Backward Orbit | 35 | retreat and rise from front-left to rear-right | climbing, winning |
-| Dolly In | 50 | wide to medium close-up, no zoom | something is noticed |
-| FPV Fly-Through | 18 | through a passage, bank, catch up | energy, chase |
-| 360 Arc | - | full circle | not with flat people |
-| Selfie | 22 | arm's length, turn away to reveal, turn back | comic, vlog |
-| Tilt Up | 24 | shoes to face to sky, camera fixed | entrance, size |
-| Side Tracking | 35 | parallel, strong parallax, posts in front | running |
-| Drone | 24 | high, glide over, rise | how small he is |
-| Static Wide | 35 | locked | a person crosses an empty place (keep something moving) |
-| Extreme Close-Up | 85 | tiny push to the eyes | realisation |
-| Dolly Out | 50 | close to wide | the real situation is revealed |
-| Pan Reveal | 40 | from an object to the person | detail first |
-| Tilt Down | 28 | from the sky to the street | threat above |
-| Foreground Slider | 35 | short slide out from behind a pillar | depth, secret |
-| Over the Shoulder | 50 | slow push, shoulder as anchor | two people, a view |
-| Rear Follow | 35 | behind at shoulder height, equal distance | entering the unknown |
-| Dutch Angle | 35 | 20 degrees roll held (7-9 for ours) | something is wrong |
-| Whip Pan | 28 | slow pan, one fast swing, settle at once | surprise, link of two scenes |
-| Rack Focus | 85 | locked, focus from front object to person | connection of thing and person |
-| Pedestal Up | 35 | straight up without tilt | what lies beyond |
-| Overhead Spiral | 28 | one turn down from above | dizzy, decision |
-| Reflection Reveal | 50 | puddle, then up to the real one | rain, two faces |
-| Insert, Hand Detail | 85 | small glide along the hand | proof |
-| Silhouette Wide | 40 | gentle drift, bright opening behind | lonely, ending |
-| Push-Through Reveal | 32 | through a doorway into light | new world |
-| Symmetrical Walk-Away | 40 | centred, forward slower than the person | ending |
+All 30 moves of the user's camera guide, with lens, path, timing of the action and parameters: [CAMERA.md](CAMERA.md).
 
 ## Rules that kept the moves clean (`h.cam.js`)
 - The approved still is the anchor: a move starts or ends on it and never goes wider, because the set is built only that far. Check the first frame of every pan: outside the set there is black.
