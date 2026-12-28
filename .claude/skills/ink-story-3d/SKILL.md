@@ -14,7 +14,8 @@ The user asked on 2026-12-28 to bring together all they had sent and all that wa
 | Remake with exact colours, outdoors, horses, crowds, rain (newest engine) | [HORSE.md](HORSE.md) | `horse/` |
 | Science, "what if", labels, split screen, 4K, scanned objects | [TELEPORT.md](TELEPORT.md) | `teleport/` |
 | Medieval sets, forge, kings, subscribe button | below | `project/` |
-| Choosing camera moves, bones, contact shadows | [MOTION.md](MOTION.md) | `horse/src/` |
+| Camera: the 30 moves of the user's guide, when planning the shots of any film | [CAMERA.md](CAMERA.md) | `horse/src/h.cam.js` |
+| Which move for which story beat, bones, contact shadows | [MOTION.md](MOTION.md) | `horse/src/` |
 | Making sets and weather realistic, the 12 prompts, step-by-step video | [TECHNIQUES.md](TECHNIQUES.md) | `horse/src/`, `diver/src/` |
 | A cinematic 3D scene without ink people, or a film from one of the five projects | [KITS.md](KITS.md) | `kit_run.cjs` |
 
